@@ -59,6 +59,58 @@ def test_the_newest_version_is_chosen_not_the_last_name(tmp_path):
     assert [p.name for p in found[2:]] == files
 
 
+@pytest.mark.parametrize(
+    "platform, resources, program",
+    [
+        ("linux", "opt/Math Factory/resources", "opt/Math Factory/mathfactory-window"),
+        (
+            "darwin",
+            "Math Factory.app/Contents/Resources",
+            "Math Factory.app/Contents/MacOS/Math Factory",
+        ),
+    ],
+)
+def test_the_installed_command_finds_the_pi_beside_it(
+    tmp_path, platform, resources, program
+):
+    """In a terminal, and on WSL2, no window tells it where they are."""
+    prefix = tmp_path / resources / "runtime/lib/python"
+    prefix.mkdir(parents=True)
+    assert window.beside(prefix, platform) == {}
+    pi = executable(tmp_path / resources / "pi/bin/pi")
+    assert window.beside(prefix, platform) == {}
+    node = executable(tmp_path / program)
+    assert window.beside(prefix, platform) == {
+        "MF_WINDOW_PI": str(pi),
+        "MF_WINDOW_NODE": str(node),
+    }
+    # Another Python in the same folder is not the one that was brought along.
+    assert window.beside(tmp_path / resources / "venv", platform) == {}
+    pi.chmod(0o644)
+    assert window.beside(prefix, platform) == {}
+
+
+def test_what_the_window_says_goes_before_what_lies_beside(monkeypatch):
+    found = {"MF_WINDOW_PI": "/found/pi", "MF_WINDOW_NODE": "/found/node"}
+    monkeypatch.setattr(window, "beside", lambda: found)
+    seen = {}
+    monkeypatch.setattr(
+        cli.doctor, "main", lambda args: seen.update(cli.os.environ) or 0
+    )
+    # Set first, so that monkeypatch takes away what the command puts there.
+    for name in found:
+        monkeypatch.setenv(name, "")
+        monkeypatch.delenv(name)
+    assert cli.main(["doctor"]) == 0
+    assert {name: seen[name] for name in found} == found
+    # One of the two alone is a choice as well: they belong together.
+    monkeypatch.delenv("MF_WINDOW_NODE")
+    monkeypatch.setenv("MF_WINDOW_PI", "/told/pi")
+    seen.clear()
+    assert cli.main(["doctor"]) == 0
+    assert seen["MF_WINDOW_PI"] == "/told/pi" and "MF_WINDOW_NODE" not in seen
+
+
 def test_a_checkout_runs_its_own_window_with_electron(tmp_path):
     checkout = tmp_path / "checkout"
     (checkout / "desktop").mkdir(parents=True)
@@ -188,5 +240,5 @@ def test_the_doctor_reports_the_window(monkeypatch):
     assert (found[0].state, found[0].detail) == (doctor.OK, "/opt/window")
     found.clear()
     doctor.desktop(found, "WSL2")
-    assert found[0].state == doctor.ABSENT and "--browser" in found[0].hint
+    assert found[0].state == doctor.OK and "browser" in found[0].detail
     assert local.platform_name() in ("Linux", "macOS", "WSL2", "Windows")

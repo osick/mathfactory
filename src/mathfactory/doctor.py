@@ -220,9 +220,8 @@ def desktop(found: list[Check], name: str) -> None:
             Check(
                 "Required",
                 "Window",
-                ABSENT,
-                "not yet on WSL2",
-                "Use `mathfactory open --browser`; Windows opens the link.",
+                OK,
+                "the browser of Windows, on WSL2",
             )
         )
         return

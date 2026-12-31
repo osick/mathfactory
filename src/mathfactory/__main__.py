@@ -3,7 +3,7 @@
     mathfactory open [REPOSITORY ...]   read a MathHarness project in the window;
                                         without one, choose among those opened before
     mathfactory open --partner [...]    with the Research Partner and Work
-    mathfactory open --browser [...]    in a browser instead (WSL2, a remote machine)
+    mathfactory open --browser [...]    in a browser instead (as always on WSL2)
     mathfactory doctor [REPOSITORY]     show what is installed and what is missing
 
 For development, `mathfactory dev --project ID=PATH` serves named projects
@@ -304,10 +304,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    # The window says where its pi is. Without it, the pi of the same package.
+    if not {"MF_WINDOW_PI", "MF_WINDOW_NODE"} & set(os.environ):
+        os.environ.update(window.beside())
     if args.command == "doctor":
         return doctor.main(args)
     if args.port is not None and not 1024 <= args.port <= 65535:
         parser.error("Choose a port from 1024 to 65535")
+    # On WSL2 the browser of Windows takes the window's place, Partner included.
+    if local.wsl() and not (args.browser or args.no_browser):
+        args.browser = args.partner = True
     in_window = not (args.browser or args.no_browser)
     if in_window and args.port is not None:
         parser.error("--port goes with --browser or --no-browser")

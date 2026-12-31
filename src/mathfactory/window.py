@@ -79,6 +79,22 @@ def locate(
     return None
 
 
+def beside(
+    prefix: Path = Path(sys.prefix), platform: str = sys.platform
+) -> dict[str, str]:
+    """The pi of the window's package and the program that runs it, when this
+    is the Python of that package (ADR 0027). The window says where they are;
+    a command in a terminal, and Math Factory on WSL2, look here."""
+    if prefix.parts[-3:] != ("runtime", "lib", "python"):
+        return {}
+    resources = prefix.parents[2]
+    program = "MacOS/Math Factory" if platform == "darwin" else "mathfactory-window"
+    pi, node = resources / "pi/bin/pi", resources.parent / program
+    if not (_executable(pi) and _executable(node)):
+        return {}
+    return {"MF_WINDOW_PI": str(pi), "MF_WINDOW_NODE": str(node)}
+
+
 def arguments(folders: list[Path], partner: bool, mh: Path | None) -> list[str]:
     """What the window is told: the folders to open, and the choices made on
     the command line."""
