@@ -31,7 +31,7 @@ Installing took about five steps in a terminal: the system's packages, uv, two c
 | | |
 | --- | --- |
 | On the development computer, with Ubuntu 24.04 and without Ubuntu's restriction | Both packages, started by a new user without uv, `mh` or pi (`desktop/test/installed.sh`) |
-| On GitHub | The same with the restriction on: the window from the `.deb` starts, the sandbox does not hold before the button's lines and holds after them. On GitHub's Mac: the commands in the package run. |
+| On GitHub | The same with the restriction on: the window from the `.deb` starts, the sandbox does not hold before the button's lines and holds after them. On GitHub's Mac: the commands in the package run; since 31 December 2026 also the install script and the window's start. Under WSL2 on GitHub's Windows, that day: the script installs the `.deb`, and `mathfactory open` serves the browser. |
 | The window on a virtual display | The first page, `mh` for the terminal, the page gone once it was read |
 | Not tried | The password question itself on a real desktop. A person's Mac. Fedora, Arch and openSUSE, whose package names are in the button's lines. |
 
