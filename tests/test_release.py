@@ -143,6 +143,18 @@ def test_a_run_on_the_mac_starts_with_its_label_and_another_label_does_not_stop_
     assert "github.event.label.name == 'wsl'" in wsl
 
 
+def test_the_deb_names_the_sound_library():
+    """Electron links against it, and a bare system or WSL2 does not have it:
+    neither the window nor pi, which runs on Electron's Node, starts then."""
+    package = json.loads((ROOT / "desktop/package.json").read_text())
+    needs = package["build"]["deb"]["depends"]
+    assert "libasound2t64 | libasound2" in needs
+    # Some systems' tar writes a format by default that dpkg cannot read.
+    assert "TAR_OPTIONS=--format=gnu electron-builder" in (
+        package["scripts"]["dist:linux"]
+    )
+
+
 def test_the_command(capsys):
     assert release.main(["check"]) == 0
     assert release.main(["check", "v9"]) == 1
