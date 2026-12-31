@@ -22,7 +22,20 @@ def executable(path: Path, body: str = "") -> Path:
     return path
 
 
-def test_the_window_is_found_where_it_is_installed(tmp_path):
+@pytest.fixture
+def bare(tmp_path, monkeypatch):
+    """A computer without Math Factory: a window that is really installed on
+    this one, in /opt or /Applications, is not seen."""
+    real = window.installed
+    monkeypatch.setattr(
+        window,
+        "installed",
+        lambda *a: [p for p in real(*a) if p.is_relative_to(tmp_path)],
+    )
+    return real
+
+
+def test_the_window_is_found_where_it_is_installed(tmp_path, bare):
     home = tmp_path / "home"
     nowhere = tmp_path / "checkout"
     find = lambda env={}, platform="linux": window.locate(env, home, platform, nowhere)
@@ -35,10 +48,12 @@ def test_the_window_is_found_where_it_is_installed(tmp_path):
     assert older != newer
     # The package for Ubuntu and Debian puts it into /opt.
     deb = Path("/opt/Math Factory/mathfactory-window")
-    assert deb in window.installed(home, "linux")
+    assert deb in bare(home, "linux")
     command = executable(home / ".local/bin/mathfactory-window")
     assert find() == [str(command)]
     # macOS: the application bundle.
+    bundle = Path("/Applications/Math Factory.app/Contents/MacOS/Math Factory")
+    assert bundle in bare(home, "darwin")
     app = executable(home / "Applications/Math Factory.app/Contents/MacOS/Math Factory")
     assert find(platform="darwin") == [str(app)]
     # MF_WINDOW names it, as an absolute path only, and wins.
@@ -111,7 +126,7 @@ def test_what_the_window_says_goes_before_what_lies_beside(monkeypatch):
     assert seen["MF_WINDOW_PI"] == "/told/pi" and "MF_WINDOW_NODE" not in seen
 
 
-def test_a_checkout_runs_its_own_window_with_electron(tmp_path):
+def test_a_checkout_runs_its_own_window_with_electron(tmp_path, bare):
     checkout = tmp_path / "checkout"
     (checkout / "desktop").mkdir(parents=True)
     electron = executable(checkout / "desktop/node_modules/.bin/electron")

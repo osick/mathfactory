@@ -38,7 +38,8 @@ The Partner writes programs and runs them. Until now such a program could do wha
 | MathHarness as `uv tool install` puts it, by hand | It runs. A first version failed on the development computer, because its links lie in the home folder. A test now has that layout. |
 | What GitHub's Mac found | A folder that is a link kept `mh` from running; a program went on when pi was killed; and because `/var` has a second name there, the folder around the home folder was readable. All three are fixed and tested. |
 | In a browser and in the window, with a scripted model | The texts, an order that computes unasked, the proposal, a review. |
-| Not tried | The macOS package by hand. WSL2. |
+| WSL2, 31 December 2026 | On GitHub's Windows, as `root` in Ubuntu 24.04, `mathfactory doctor` found that the sandbox holds. |
+| Not tried | The macOS package by hand. WSL2 on a person's own computer. |
 
 ## Limits
 
