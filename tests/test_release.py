@@ -1,8 +1,11 @@
 """The release check: one version, and a changelog that speaks of it."""
 
+import hashlib
 import importlib.util
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -143,16 +146,62 @@ def test_a_run_on_the_mac_starts_with_its_label_and_another_label_does_not_stop_
     assert "github.event.label.name == 'wsl'" in wsl
 
 
-def test_the_deb_names_the_sound_library():
-    """Electron links against it, and a bare system or WSL2 does not have it:
+def test_the_deb_names_the_libraries_of_electron():
+    """It links against them, and a bare system or WSL2 does not have them:
     neither the window nor pi, which runs on Electron's Node, starts then."""
     package = json.loads((ROOT / "desktop/package.json").read_text())
     needs = package["build"]["deb"]["depends"]
-    assert "libasound2t64 | libasound2" in needs
+    assert {"libasound2t64 | libasound2", "libgbm1"} <= set(needs)
     # Some systems' tar writes a format by default that dpkg cannot read.
-    assert "TAR_OPTIONS=--format=gnu electron-builder" in (
-        package["scripts"]["dist:linux"]
+    assert (
+        "TAR_OPTIONS=--format=gnu electron-builder"
+        in (package["scripts"]["dist:linux"])
     )
+
+
+@pytest.fixture
+def packages(tmp_path):
+    folder = tmp_path / "files"
+    folder.mkdir()
+    for end in ("amd64.deb", "x86_64.AppImage", "arm64.dmg", "x64.dmg"):
+        (folder / f"MathFactory-0.2.0-alpha.1-{end}").write_text(end)
+    (folder / "mathfactory-0.2.0a1-py3-none-any.whl").write_text("wheel")
+    return folder
+
+
+def test_the_install_script_is_made_for_the_packages_of_the_release(
+    tree, packages, tmp_path
+):
+    (tree / "tools").mkdir()
+    shutil.copy(ROOT / "tools/install.sh", tree / "tools")
+    text = release.installer(tree, packages)
+    # The tag is in Python's spelling, the packages in npm's.
+    assert "\nVERSION='0.2.0a1'\n" in text
+    assert not re.search(r"@[A-Z]+@", text)
+    for file in packages.glob("MathFactory-*"):
+        digest = hashlib.sha256(file.read_bytes()).hexdigest()
+        assert f"{digest}  {file.name}" in text
+    assert ".whl" not in text
+    made = tmp_path / "install.sh"
+    made.write_text(text)
+    subprocess.run(["sh", "-n", made], check=True)
+
+
+def test_no_install_script_for_a_release_with_a_package_missing(tree, packages):
+    (tree / "tools").mkdir()
+    shutil.copy(ROOT / "tools/install.sh", tree / "tools")
+    dmg = packages / "MathFactory-0.2.0-alpha.1-arm64.dmg"
+    dmg.rename(packages / "MathFactory-0.1.0-arm64.dmg")
+    with pytest.raises(ValueError, match="MathFactory-0.2.0-alpha.1-arm64.dmg"):
+        release.installer(tree, packages)
+
+
+def test_the_release_carries_the_script_and_is_a_full_one():
+    """`releases/latest` leads to no pre-release, and the line uses it."""
+    job = (ROOT / ".github/workflows/release.yml").read_text().split("\n  draft:\n")[1]
+    made = job.index("tools/release.py installer files > install.sh")
+    assert made < job.index("sha256sum -- *")
+    assert "--draft" in job and "--prerelease" not in job
 
 
 def test_the_command(capsys):

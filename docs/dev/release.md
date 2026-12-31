@@ -26,8 +26,16 @@ python tools/release.py check     # do they agree?
    git push origin v0.2.0
    ```
 
-6. The workflow *Release* checks that tag, versions and changelog agree, builds the Python packages twice and compares them, checks the locked versions for known vulnerabilities, builds the window for Linux (`.deb` and AppImage) and macOS, and drafts the release with one `SHA256SUMS`.
-7. Read the draft, try the files, and publish it on GitHub, or delete it.
+6. The workflow *Release* checks that tag, versions and changelog agree, builds the Python packages twice and compares them, checks the locked versions for known vulnerabilities, builds the window for Linux (`.deb` and AppImage) and macOS, fills in `install.sh` for exactly these packages, and drafts the release with one `SHA256SUMS`.
+7. Read the draft and try its files, with the script that people will use:
+
+   ```bash
+   gh release download v0.2.0 -D ~/mathfactory-0.2.0
+   cd ~/mathfactory-0.2.0 && sha256sum -c SHA256SUMS
+   sh install.sh --from .
+   ```
+
+8. Publish it on GitHub as a full release, or delete it. The line on the install page takes `releases/latest`, which leads neither to a draft nor to a pre-release: a release marked as one is not found by it. Then run that line once on a fresh system.
 
 ## Build the same files yourself
 
