@@ -2,7 +2,7 @@
 
 [All pages](README.md) · Before: [The Partner](partner.md) · Next: [Settings and Help](settings.md)
 
-The window shows Math Factory as an application with its own menu. It starts Math Factory in the background and stops it when you close it. How to install it: [Install](install.md#the-window).
+The window shows Math Factory as an application with its own menu. It starts Math Factory in the background and stops it when you close it. How to install it: [Install](install.md).
 
 Start it with `mathfactory open`, with one or more project folders behind it if you like, or with its icon.
 

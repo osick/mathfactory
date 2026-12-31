@@ -84,10 +84,13 @@ jobs:
         with:
           path: files
           merge-multiple: true
-      - name: One list of checksums
+      # install.sh, made for exactly these packages, then one list for all.
+      - name: The install script and the checksums
         run: |
+          rm -f files/SHA256SUMS-*.txt
+          python3 tools/release.py installer files > install.sh
+          mv install.sh files/
           cd files
-          rm -f SHA256SUMS-*.txt
           sha256sum -- * > ../SHA256SUMS
           mv ../SHA256SUMS .
       - name: Draft
@@ -96,5 +99,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           python3 tools/release.py notes > notes.md
-          gh release create "$TAG" files/* --draft --prerelease --verify-tag \
+          gh release create "$TAG" files/* --draft --verify-tag \
             --title "Math Factory ${TAG#v}" --notes-file notes.md

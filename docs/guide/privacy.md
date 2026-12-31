@@ -1,6 +1,6 @@
 # Privacy and safety
 
-[All pages](README.md) · Before: [Reviews, publications and co-authors](shared-records.md) · Next: [When something does not work](troubleshooting.md)
+[All pages](README.md) · Before: [Install: details](install-details.md) · Next: [When something does not work](troubleshooting.md)
 
 Math Factory runs on your computer, as you. There is no account, no telemetry and no update check.
 

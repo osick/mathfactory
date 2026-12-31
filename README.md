@@ -21,9 +21,15 @@ Everything runs on your computer, without an account. Nothing is ranked or guess
 
 ## Install
 
-Download the package for your system from the [release page](https://github.com/osick/mathfactory/releases) and open it: the `.deb` on Ubuntu and Debian, the AppImage on other Linux systems, the dmg on macOS. It contains everything but Git. Then start Math Factory from your applications.
+On Linux and macOS, in a terminal:
 
-[Install](docs/guide/install.md) says what the computer needs and gives each step, also for WSL2, in a browser, and without the sandbox. The window runs on Linux; nobody has tried the macOS package on a Mac of their own yet; on WSL2 use the browser.
+```bash
+curl -fsSL https://github.com/osick/mathfactory/releases/latest/download/install.sh | sh
+```
+
+Then start Math Factory from your applications. The same line updates it.
+
+[Install](docs/guide/install.md) has the steps for Windows (WSL2) and the files to download yourself. Nobody has tried the macOS package on a Mac of their own yet.
 
 ## Open a project
 

@@ -35,10 +35,21 @@ Installing took about five steps in a terminal: the system's packages, uv, two c
 | The window on a virtual display | The first page, `mh` for the terminal, the page gone once it was read |
 | Not tried | The password question itself on a real desktop. A person's Mac. Fedora, Arch and openSUSE, whose package names are in the button's lines. |
 
+## Addition of 31 December 2026: one line
+
+Installing still took choosing a file, a command for it, and on WSL2 uv, a wheel, Node.js and two packages of npm. The owner asked for one line.
+
+- **One script, `tools/install.sh`, for all systems.** It picks one of the packages above and installs it, and the same line updates. *Release* fills in the version and the checksums and attaches it. The line takes it from `releases/latest`, so a release is published as a full one, not as a pre-release.
+- **WSL2 uses the `.deb`.** The installed `mathfactory` finds the pi beside it, and `mathfactory open` there serves the browser of Windows with the Partner.
+- **The `.deb` names `libasound2` and `libgbm1`.** A bare Ubuntu lacks them, and neither the window nor pi starts without them.
+- **The rules of this record hold for the script too:** no exception for the Partner's sandbox, nothing of the person's replaced, the administrator's rights for `apt` only. The checksum finds a damaged file; it does not replace a signature.
+
+Not taken: package managers (another line, an account or a key for each) and PyPI (brings neither the window nor pi).
+
 ## Limits
 
 - **Git and Lean are not in the package.** Lean is 3 GB for each version, and each project names its own.
 - **A newer MathHarness comes with a newer Math Factory.** Who wants another one starts `mathfactory open --mh /path/to/mh`.
 - **Packages stay unsigned**, so macOS asks once.
 - **The AppImage's window does not start on Ubuntu 24.04** as it did not before; the `.deb` is for that.
-- **Removing the `.deb`** leaves the sandbox's exception and the links in `~/.local/bin`. [The guide](../guide/install.md#update-and-remove) says how to remove them.
+- **Removing the `.deb`** leaves the sandbox's exception and the links in `~/.local/bin`. [The guide](../guide/install-details.md#remove) says how to remove them.

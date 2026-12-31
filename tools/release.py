@@ -2,6 +2,7 @@
 
     python tools/release.py check [TAG]   version, window, pi.math, citation and changelog agree
     python tools/release.py notes         the changelog section of this version
+    python tools/release.py installer FOLDER   install.sh for the packages there
 
 The version is written once, in `pyproject.toml`. The window and pi.math carry
 the same in npm's spelling: 0.2.0a1 is 0.2.0-alpha.1 there. `CITATION.cff`
@@ -10,6 +11,7 @@ carries it as it is.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -17,6 +19,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# What install.sh chooses from; a release has all of them.
+PACKAGES = ("amd64.deb", "x86_64.AppImage", "arm64.dmg", "x64.dmg")
 STAGES = {"a": "alpha", "b": "beta", "rc": "rc"}
 
 
@@ -42,6 +46,25 @@ def notes(root: Path) -> str:
     if not found or not found[1].strip():
         raise ValueError(f"CHANGELOG.md says nothing about {version(root)}")
     return found[1].strip() + "\n"
+
+
+def installer(root: Path, files: Path) -> str:
+    """tools/install.sh with the version and the packages' checksums."""
+    value = version(root)
+    sums = []
+    for end in PACKAGES:
+        package = files / f"MathFactory-{window(value)}-{end}"
+        if not package.is_file():
+            raise ValueError(f"There is no {package.name} in {files}")
+        with package.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        sums.append(f"{digest}  {package.name}")
+    text = (root / "tools/install.sh").read_text()
+    for place, filled in (("@VERSION@", value), ("@SUMS@", "\n".join(sums))):
+        if text.count(place) != 1:
+            raise ValueError(f"tools/install.sh has not one place {place}")
+        text = text.replace(place, filled)
+    return text
 
 
 def check(root: Path, tag: str | None = None) -> str:
@@ -81,6 +104,8 @@ def main(argv: list[str]) -> int:
             print(check(ROOT, argv[1] if len(argv) == 2 else None))
         elif argv == ["notes"]:
             print(notes(ROOT), end="")
+        elif argv[:1] == ["installer"] and len(argv) == 2:
+            print(installer(ROOT, Path(argv[1])), end="")
         else:
             print(__doc__, file=sys.stderr)
             return 2

@@ -9,7 +9,7 @@
     "start": "electron .",
     "bring-pi": "node bring-pi.js",
     "test": "node --test test/*.test.js",
-    "dist:linux": "node bring-pi.js && node bring-python.js x64 && electron-builder --linux AppImage deb --x64 --publish never",
+    "dist:linux": "node bring-pi.js && node bring-python.js x64 && TAR_OPTIONS=--format=gnu electron-builder --linux AppImage deb --x64 --publish never",
     "dist:mac": "node bring-pi.js && node bring-python.js arm64 x64 && electron-builder --mac dmg --publish never",
     "test:packed": "node test/packed.js",
     "bring-python": "node bring-python.js"
@@ -81,7 +81,9 @@
         "xdg-utils",
         "libatspi2.0-0",
         "libuuid1",
-        "libsecret-1-0"
+        "libsecret-1-0",
+        "libasound2t64 | libasound2",
+        "libgbm1"
       ],
       "recommends": [
         "bubblewrap",

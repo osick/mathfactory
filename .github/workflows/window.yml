@@ -14,6 +14,7 @@ on:
       - 'desktop/**'
       - 'pi-math/package-lock.json'
       - 'uv.lock'
+      - 'tools/install.sh'
       - '.github/workflows/window.yml'
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
   linux:
     if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,6 +54,8 @@ jobs:
         run: desktop/test/started.sh desktop/dist/MathFactory-*-x86_64.AppImage --appimage-extract-and-run --no-sandbox
       - name: Both packages, installed and started by a new user
         run: desktop/test/installed.sh
+      - name: The line of the install page, on bare systems
+        run: desktop/test/line.sh ubuntu:22.04 ubuntu:24.04 debian:12 fedora:41 opensuse/leap:15.6
       - name: Checksums
         run: cd desktop/dist && sha256sum *.AppImage *.deb | tee SHA256SUMS-linux.txt
       - uses: actions/upload-artifact@v4
@@ -96,12 +99,24 @@ jobs:
           [ "$(uname -m)" = arm64 ] || app="$PWD/desktop/dist/mac/Math Factory.app"
           test -d "$app"
           echo "APP=$app" >> "$GITHUB_ENV"
+      - name: The line of the install page, with these packages
+        run: |
+          cd desktop/dist
+          shasum -a 256 *.dmg > SHA256SUMS
+          for _ in first second; do
+            cat ../../tools/install.sh | sh -s -- --from .
+          done
+          rm SHA256SUMS
+          "/Applications/Math Factory.app/Contents/Resources/runtime/bin/mathfactory" doctor | tee doctor.txt
+          grep -qE '^ +ok +MathHarness' doctor.txt
+          grep -qE '^ +ok +pi, for' doctor.txt
+          rm doctor.txt
       - name: The package's own doctor
         run: |
           MF_WINDOW_PI="$APP/Contents/Resources/pi/bin/pi" MF_WINDOW_NODE="$APP/Contents/MacOS/Math Factory" \
             "$APP/Contents/Resources/runtime/bin/mathfactory" doctor
       - name: The window, started with an empty home folder
-        run: desktop/test/started.sh "$APP/Contents/MacOS/Math Factory"
+        run: desktop/test/started.sh "/Applications/Math Factory.app/Contents/MacOS/Math Factory"
       - name: Checksums
         run: cd desktop/dist && shasum -a 256 *.dmg | tee SHA256SUMS-macos.txt
       - uses: actions/upload-artifact@v4

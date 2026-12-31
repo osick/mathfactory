@@ -220,9 +220,8 @@ def desktop(found: list[Check], name: str) -> None:
             Check(
                 "Required",
                 "Window",
-                ABSENT,
-                "not yet on WSL2",
-                "Use `mathfactory open --browser`; Windows opens the link.",
+                OK,
+                "the browser of Windows, on WSL2",
             )
         )
         return
@@ -235,7 +234,7 @@ def desktop(found: list[Check], name: str) -> None:
             " ".join(command) if command else "not installed",
             ""
             if command
-            else "Install it (install guide, 'The window'), or use "
+            else "Run the line of the install guide, or use "
             "`mathfactory open --browser`.",
         )
     )

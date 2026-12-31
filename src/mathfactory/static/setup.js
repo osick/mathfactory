@@ -103,7 +103,7 @@ window.setupUI = (() => {
       else {
         more.push(element("small", fence.hint));
         more.push(
-          outside("How to set it up", GUIDE + "install.md#the-sandbox"),
+          outside("How to set it up", GUIDE + "install-details.md#the-sandbox"),
         );
       }
       rows.push({
@@ -135,7 +135,7 @@ window.setupUI = (() => {
       rows.push({
         name: "Lean",
         text: "Only for proofs that a machine checks.",
-        more: [outside("How to install it", GUIDE + "install.md#lean")],
+        more: [outside("How to install it", GUIDE + "install-details.md#lean")],
       });
     const terminal = await desktop()?.terminal?.();
     const names = (terminal?.commands ?? [])

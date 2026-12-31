@@ -1,7 +1,7 @@
 # Lets the sandbox around the Partner's programs work on Ubuntu 24.04 and later
 # (ADR 0026). Ubuntu keeps ordinary programs from making a sandbox of their own;
 # this makes an exception for bubblewrap and for the helper of sandbox-runtime.
-# Run as the administrator. The same lines are in docs/guide/install.md.
+# Run as the administrator. The same lines are in docs/guide/install-details.md.
 set -e
 cat > /etc/apparmor.d/mathfactory-sandbox <<'EOF'
 abi <abi/4.0>,

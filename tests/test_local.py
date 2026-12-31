@@ -236,6 +236,22 @@ def test_open_on_wsl_leaves_the_browser_to_windows(
     assert "browser on Windows" in capsys.readouterr().out
 
 
+def test_open_on_wsl_is_the_browser_with_the_partner(
+    opened, tmp_path, mh, monkeypatch, capsys
+):
+    """The window has the Partner on unless it is switched off; so has this."""
+    monkeypatch.setattr(local, "wsl", lambda: True)
+    monkeypatch.setattr(cli, "open_window", lambda args: pytest.fail("no window"))
+    seen = {}
+    monkeypatch.setattr(cli, "open_projects", lambda args: seen.update(vars(args)) or 0)
+    assert cli.main(["open", "--port", "8800"]) == 0
+    assert seen["browser"] and seen["partner"] and seen["port"] == 8800
+    # What was asked for by name stays as it was asked.
+    for shown in ("--browser", "--no-browser"):
+        assert cli.main(["open", shown]) == 0
+        assert not seen["partner"]
+
+
 def test_open_moves_to_a_free_port_unless_one_was_chosen(
     opened, tmp_path, mh, monkeypatch, capsys
 ):

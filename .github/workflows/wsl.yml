@@ -1,9 +1,8 @@
 name: WSL2 trial
-# One trial: does Math Factory, installed by the lines of the install page, run
-# under WSL2 on GitHub's Windows runner, and does the Partner's sandbox hold
-# there? It starts when a pull request gets the label `wsl`, once for each time
-# the label is set. If the runner turns out to have no WSL2, this file is
-# removed and the install page keeps "not tried".
+# Does Math Factory, installed by the line of the install page, run under WSL2
+# on GitHub's Windows runner, and does the Partner's sandbox hold there? It
+# starts when a pull request gets the label `wsl`, once for each time the label
+# is set.
 on:
   pull_request:
     types: [labeled]
@@ -12,14 +11,42 @@ permissions:
   contents: read
 
 jobs:
-  wsl:
+  package:
     if: github.event.label.name == 'wsl'
-    runs-on: windows-2025
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix desktop
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - run: python3 -m pip install --break-system-packages 'uv>=0.9,<1'
+      - run: npm run --prefix desktop dist:linux
+      - name: The .deb, the script and the checksum in one folder
+        run: |
+          mkdir files
+          cp desktop/dist/*-amd64.deb tools/install.sh files/
+          cd files && sha256sum MathFactory-* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wsl-files
+          path: files
+          if-no-files-found: error
+
+  wsl:
+    if: github.event.label.name == 'wsl'
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wsl-files
+          path: files
       # Not GitHub's own action, so it is named by its commit (v7.2.0).
       - uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4
         with:
@@ -29,59 +56,32 @@ jobs:
         shell: wsl-bash {0}
         run: |
           uname -r
-          uname -r | grep -q 'WSL2'
-      - name: Installed by the lines of the install page
+          uname -r | grep -qi 'microsoft'
+          ! uname -r | grep -q -- '-Microsoft$'
+      - name: Installed by the line of the install page
         shell: wsl-bash {0}
         run: |
           set -eu
-          apt-get update > /dev/null
-          apt-get install -y git curl xz-utils python3 bubblewrap socat ripgrep > /dev/null
-          curl -LsSf https://astral.sh/uv/install.sh | sh
-          export PATH="$HOME/.local/bin:$PATH"
-          # The page says: download the wheel. Before a release there is none,
-          # so it is built from this change, in the Linux home folder as the
-          # page advises: the files on the Windows drive have other line ends.
-          git config --global --add safe.directory '*'
-          git clone -q "$PWD" "$HOME/source"
-          uv build --wheel --out-dir "$HOME/wheel" "$HOME/source"
-          cd "$HOME/wheel"
-          uv tool install mathharness
-          uv tool install ./mathfactory-*.whl
-      - name: pi and the sandbox library, as the page says
-        shell: wsl-bash {0}
-        run: |
-          set -eu
-          # Node.js 22 from nodejs.org, by its checksum.
-          cd "$HOME"
-          curl -fsSLO https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt
-          name=$(grep -o 'node-v[0-9.]*-linux-x64.tar.xz' SHASUMS256.txt | head -1)
-          curl -fsSLO "https://nodejs.org/dist/latest-v22.x/$name"
-          grep " $name\$" SHASUMS256.txt | sha256sum -c -
-          mkdir -p "$HOME/node" && tar -xJf "$name" -C "$HOME/node" --strip-components=1
-          export PATH="$HOME/node/bin:$PATH"
-          node --version
-          npm install -g @earendil-works/pi-coding-agent@1.11.0 > /dev/null
-          npm install -g @anthropic-ai/sandbox-runtime@0.0.84 > /dev/null
+          cat files/install.sh | sh -s -- --from files
+          ls -l "$HOME/.local/bin"
       - name: Doctor
         shell: wsl-bash {0}
         run: |
-          export PATH="$HOME/node/bin:$HOME/.local/bin:$PATH"
+          set -eu
           cd "$HOME"
-          mathfactory doctor
-      - name: What doctor says about the sandbox (this step does not fail on it)
-        shell: wsl-bash {0}
-        run: |
-          export PATH="$HOME/node/bin:$HOME/.local/bin:$PATH"
-          cd "$HOME"
-          mathfactory doctor | grep -A1 -E 'Platform|Sandbox for' || true
-      - name: It opens, in a folder of the Linux home
+          .local/bin/mathfactory doctor | tee doctor.txt || true
+          for name in Python Git Window MathHarness 'pi, for'; do
+            grep -qE "^ +ok +$name" doctor.txt || { echo "$name is not ok"; exit 1; }
+          done
+      - name: It opens for the browser, in a folder of the Linux home
         shell: wsl-bash {0}
         run: |
           set -eu
-          export PATH="$HOME/.local/bin:$PATH"
           cd "$HOME"
-          mathfactory open --no-browser > open.log 2>&1 &
+          .local/bin/mathfactory open > open.log 2>&1 &
           for _ in $(seq 1 100); do grep -q '^http' open.log && break; sleep 0.2; done
+          sed 's/#.*//' open.log
+          grep -q 'Partner' open.log
           link=$(grep '^http' open.log)
           test "$(curl -s -o /dev/null -w '%{http_code}' "${link%%/#*}/api/projects")" = 401
           kill %1

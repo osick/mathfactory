@@ -16,7 +16,7 @@ The Partner is [pi](https://pi.dev), an agent program that works with the models
 2. Choose a model from the list and **Save**.
 3. **Send a test message** shows whether it answers. It may cost a little, so it asks first.
 
-In a browser, without the window's package, [install pi first](install.md#pi-without-the-window). For the models of a Claude plan, see [Settings](settings.md#a-claude-plan).
+Without the package, [install pi first](install-details.md#pi-without-the-package). For the models of a Claude plan, see [Settings](settings.md#a-claude-plan).
 
 The Partner is on when you start the window. **File → Research Partner** switches it. In a browser, start with `mathfactory open --browser --partner`. With it on, a project must be a Git repository of its own with at least one commit, because each answer records the version it was about.
 
@@ -74,7 +74,7 @@ Every program the Partner starts runs in a sandbox of your operating system. Suc
 - sees none of your other files, and no key,
 - reaches no network, so it cannot download or install anything.
 
-When you first allow the Partner to work in a project, the page says whether your computer has the sandbox. On macOS nothing has to be installed. On Linux it needs [three small programs](install.md#the-sandbox).
+When you first allow the Partner to work in a project, the page says whether your computer has the sandbox. On macOS nothing has to be installed. On Linux it needs [three small programs](install-details.md#the-sandbox).
 
 **Without the sandbox** the Partner asks before each program that is not on a short list. A program you allow can then do whatever you can do on your computer, also outside the copy. Allow it only in a project whose content you trust.
 

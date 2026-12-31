@@ -9,6 +9,7 @@ Versions follow [PEP 440](https://peps.python.org/pep-0440/): three plain number
 - **The Workbench.** A project opens in seven stages, from Problem to Publication, each with its state and at most one next step.
 - **Actions in every stage.** Accept the problem, start a statement, record a dead end or a decision, sign or reject, run the machine checks, ask an agent for a blind review, write the paper skeleton. Each shows its exact MathHarness command first and runs only when confirmed.
 - **Reviews and publications** recorded as shared records in `.mathfactory/records/`. They count after their author's signed commit.
+- **One line installs it,** and updates it, on Linux, macOS and WSL2. It picks the package, checks it, and says first what it will do. [Install](docs/guide/install.md).
 - **The window** as the product: a `.deb` and an AppImage for Linux and a dmg for macOS, unsigned.
 - **Settings and Help:** sign-ins, model, editor, installation check, About.
 - **History:** the project's timeline, with its commits.

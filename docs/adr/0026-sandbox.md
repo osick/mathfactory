@@ -46,7 +46,7 @@ The Partner writes programs and runs them. Until now such a program could do wha
 - **Not a wall against everything.** A hole in the kernel or in the library is a way out. For work you do not trust at all, use a separate computer or a virtual machine.
 - **What a program reads can still leave,** through the model: what it prints goes to the provider. Keys and other files are hidden for that reason; the project is not.
 - **No limit on memory or processor.** The time limit of an order ends it.
-- **Some systems forbid it.** Ubuntu 24.04 and later restrict what bubblewrap needs, until an administrator makes an exception. The kernel switch that sandbox-runtime's own page names was not enough on GitHub's Ubuntu 26.04, whose rule for bubblewrap has to be replaced as well ([how](../guide/install.md#the-sandbox)).
+- **Some systems forbid it.** Ubuntu 24.04 and later restrict what bubblewrap needs, until an administrator makes an exception. The kernel switch that sandbox-runtime's own page names was not enough on GitHub's Ubuntu 26.04, whose rule for bubblewrap has to be replaced as well ([how](../guide/install-details.md#the-sandbox)).
 - **Your own machine checks run outside.** *Run all machine checks* in the Workbench runs the project's code with the rights of the account, as before.
 - **`!` in pi's terminal** runs a command of the person, outside.
 - **Its fixed list of places.** A program that a person installed in an unusual folder below home may not be found inside. It then fails with a message and is not let out.

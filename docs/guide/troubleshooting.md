@@ -10,11 +10,12 @@ First run `mathfactory doctor`, or open **Settings → Installation**. It names 
 | --- | --- |
 | `mathfactory: command not found` | With the window: **Settings → Installation → Make it available**. Installed with uv: run `uv tool update-shell`. Then open a new terminal. |
 | *MathHarness (mh) was not found* | `uv tool install mathharness`. If it is elsewhere, `--mh /path/to/mh`. |
-| *The Math Factory window is not installed* | [Install it](install.md#the-window), or use `mathfactory open --browser`. |
-| The AppImage does nothing | On Ubuntu and Debian use the `.deb` instead: [Install](install.md#ubuntu-and-debian). Elsewhere start it in a terminal to see why. *FUSE* in the message: put `--appimage-extract-and-run` behind its name, or install FUSE 2. |
-| *The administrator's password was not given* | Setting up the sandbox was stopped at the password. Nothing was changed. Try again, or go on [without it](install.md#if-you-cannot-install-it). |
+| The install line says *could not be downloaded* | It needs a network and GitHub. Behind a company's proxy, set `https_proxy` first, or [download the file yourself](install.md#rather-download-it-yourself). |
+| *The Math Factory window is not installed* | [Install it](install.md), or use `mathfactory open --browser`. |
+| The AppImage does nothing | On Ubuntu and Debian use the `.deb` instead: [Install](install.md). Elsewhere start it in a terminal to see why. *FUSE* in the message: put `--appimage-extract-and-run` behind its name, or install FUSE 2. |
+| *The administrator's password was not given* | Setting up the sandbox was stopped at the password. Nothing was changed. Try again, or go on [without it](install-details.md#if-you-cannot-install-it). |
 | `mh` is not found in the terminal | **Settings → Installation → Make it available**, then open a new terminal. |
-| macOS says the application is damaged or from an unidentified developer | It is not signed yet. [Allow it once](install.md#macos). |
+| macOS says the application is damaged or from an unidentified developer | It is not signed yet. [Allow it once](install-details.md#macos). |
 | *Math Factory did not start*, in the window | The page shows the doctor's report. Install what is missing, then **Try again**. |
 | *Port 8765 is in use* | You asked for that port. Leave `--port` out and a free one is taken. |
 | *Open the current private launch link* | The page was opened without the secret part, or Math Factory was restarted. Use the link it printed last. |
@@ -41,7 +42,7 @@ First run `mathfactory doctor`, or open **Settings → Installation**. It names 
 | A signature or a check no longer counts | The statement, or one it uses, changed after it. That is intended: read the new text and sign again. |
 | *PROBLEM.md has no question yet* | It holds only the headings. Write the question under them. |
 | A machine check fails at once | See *Lean toolchain* and *Mathlib cache* in `mathfactory doctor path/to/project`. |
-| The Partner asks before every program, and says *There is no sandbox on this computer* | The reason stands behind it. Usually `bubblewrap`, `socat` or `ripgrep` is missing, or Ubuntu keeps bubblewrap from working: [what to do](install.md#the-sandbox). `mathfactory doctor` tests it again. |
+| The Partner asks before every program, and says *There is no sandbox on this computer* | The reason stands behind it. Usually `bubblewrap`, `socat` or `ripgrep` is missing, or Ubuntu keeps bubblewrap from working: [what to do](install-details.md#the-sandbox). `mathfactory doctor` tests it again. |
 | The Partner cannot build Lean | Build the project's Lean part yourself once (`lake exe cache get`, then `lake build` in its folder) and start a new conversation. |
 | A review or publication stands under *Not counting yet* | Commit it signed: [how](shared-records.md#set-up-signing-once). After a squash merge the signature is gone; merge with a merge commit. |
 
@@ -50,7 +51,7 @@ First run `mathfactory doctor`, or open **Settings → Installation**. It names 
 | You see | Do this |
 | --- | --- |
 | *No model is chosen yet* | Settings → **Sign in to a provider**, choose a model, **Save**. |
-| *pi was not found* | Use the window, whose package brings it along, or [install it](install.md#pi-without-the-window). |
+| *pi was not found* | Install [the package](install.md), which brings it along, or [pi itself](install-details.md#pi-without-the-package). |
 | *pi does not offer the model … now* | The sign-in has ended or the provider dropped the model. Sign in again in Settings, or choose another model. |
 | *… did not answer* | The reason stands behind it, as pi reports it: not signed in, no credit. Settings → **Send a test message** tries again. |
 | *Offer the Claude models of my own Claude plan* cannot be ticked | The extension is not installed: [the steps](settings.md#a-claude-plan). |
