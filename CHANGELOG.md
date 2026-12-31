@@ -2,7 +2,7 @@
 
 Versions follow [PEP 440](https://peps.python.org/pep-0440/): three plain numbers, such as `0.2.0`. Until `1.0`, a new middle number may change commands and file formats, and this page says so.
 
-## 0.2.0 — unreleased
+## 0.2.0 — 31 December 2026
 
 ### New
 
