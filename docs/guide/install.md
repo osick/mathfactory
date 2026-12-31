@@ -10,7 +10,7 @@ curl -fsSL https://github.com/osick/mathfactory/releases/latest/download/install
 
 Then start **Math Factory** from your applications. There is no account and no server to sign up for.
 
-The line picks the package for your computer, checks it and installs it. It says first what it will do. On Ubuntu and Debian your system then asks for your password. If the terminal does not know `curl`, as on a fresh Ubuntu, write `wget -qO-` in place of `curl -fsSL`.
+The line picks the package for your computer, checks it and installs it. It says first what it will do. On Ubuntu and Debian your system then asks for your password, for `apt`. If the terminal does not know `curl`, as on a fresh Ubuntu, write `wget -qO-` in place of `curl -fsSL`.
 
 **The same line updates** Math Factory. Your projects and conversations stay.
 
@@ -49,7 +49,7 @@ Everything is on the [release page](https://github.com/osick/mathfactory/release
 | Mac with Apple silicon | `…-arm64.dmg` | Drag Math Factory into Applications and [allow it once](install-details.md#macos). |
 | Mac with Intel | `…-x64.dmg` | The same. |
 
-**The packages are not signed.** On a Mac this means: installed by the line above, Math Factory starts without Apple's check of new programs, because macOS makes that check for downloads of a browser only. The line compares each file with the checksum of the release.
+**The packages are not signed.** On a Mac this means: installed by the line above, Math Factory starts without Apple's check of new programs, because macOS checks only what a browser, a mail or AirDrop brought. The line compares each file with the checksum of the release.
 
 ## Remove
 

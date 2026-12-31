@@ -43,9 +43,9 @@ Only Git is required besides the package. Everything else can be added later.
 | Other Linux | Puts the AppImage into `~/Applications` and an entry into your menu. No password. An earlier AppImage that the line put there is removed. |
 | macOS | Puts Math Factory into Applications, or into the folder Applications in your home folder if you may not write to the first. If Apple's command line tools are missing, which bring Git, macOS offers them. |
 
-It compares the file with the SHA-256 that belongs to the release. That finds a damaged download. It does not protect you from somebody who can change the release itself; only signed packages would. It uses the administrator's rights for `apt` only, changes no security rule, touches no project, and sends nothing but the requests for the files. A `mathfactory` or `mh` that you have from elsewhere stays.
+It compares the file with the SHA-256 that belongs to the release. That finds a damaged download. It does not protect you from somebody who can change the release itself; only signed packages would. It uses the administrator's rights for `apt` only, touches no project, and sends nothing but the requests for the files. The `.deb` brings the exception that Ubuntu needs for the window itself, and takes it away when you remove it. The one for the [Partner's sandbox](#ubuntu-2404-and-later) stays your decision. A `mathfactory` or `mh` that you have from elsewhere stays.
 
-If you have the files of a release in a folder already, for example on a computer without a network:
+If you have the files of a release in a folder already, for example a release you want to look at first (`apt` may still need the network for programs that are missing):
 
 ```bash
 sh install.sh --from /the/folder
@@ -99,7 +99,7 @@ It brings its own Math Factory and MathHarness and uses them first, also if you 
 
 ## The sandbox
 
-The programs that the [Partner](partner.md#the-sandbox) writes run in a sandbox: without network, and without your other files and keys. On macOS it is part of the system. On Linux the first page sets it up. By hand, and on WSL2, it needs three programs:
+The programs that the [Partner](partner.md#the-sandbox) writes run in a sandbox: without network, and without your other files and keys. On macOS it is part of the system. On Linux the button **Set up the sandbox…** on the first page does it: it shows the exact lines first, then your system asks for the password. By hand, and on WSL2, it needs three programs:
 
 ```bash
 sudo apt install bubblewrap socat ripgrep     # Debian, Ubuntu
@@ -235,11 +235,11 @@ The packages are then in `desktop/dist/`.
 
 | System | |
 | --- | --- |
-| Ubuntu | The package installed by the line, and the window, by a program on GitHub's computers at every change |
+| Ubuntu | The package installed by the line, and the window, by a program on GitHub's computers at every change to the packages or to the line |
 | Ubuntu 22.04 and 24.04, Debian 12, Fedora 41, openSUSE Leap 15.6 | The line, and the commands in the package, in containers without a display |
 | openSUSE Leap 15.5 | The AppImage's window, started by its menu entry on a virtual display |
 | macOS | The commands in the package ran on one of GitHub's Macs. Nobody has tried it on a Mac of their own yet |
-| Windows with WSL2 | Not yet |
+| Windows with WSL2 | Not yet, and neither was the sandbox there. `mathfactory doctor` says whether it holds. |
 
 If it fails on your system, please [tell us](https://github.com/osick/mathfactory/issues).
 
@@ -247,7 +247,7 @@ If it fails on your system, please [tell us](https://github.com/osick/mathfactor
 
 Run `sudo apt remove mathfactory`, or delete the AppImage or the application. If you installed [without the package](#without-the-package), run `uv tool uninstall mathfactory`. What may remain:
 
-- The menu entry `~/.local/share/applications/mathfactory.desktop` on Linux with the AppImage.
+- On Linux with the AppImage: the menu entry `~/.local/share/applications/mathfactory.desktop` and its picture `~/.local/share/icons/hicolor/1024x1024/apps/mathfactory-window.png`.
 - `~/.local/bin/mh` and `~/.local/bin/mathfactory`, if they were put there.
 - The exception for the sandbox: [how to take it back](#ubuntu-2404-and-later).
 - Your conversations and notes, and on Linux with the AppImage the unpacked programs under `runtime/`, in the [data folder](privacy.md#where-your-data-is). Delete it only if you no longer need them.

@@ -14,6 +14,7 @@ on:
       - 'desktop/**'
       - 'pi-math/package-lock.json'
       - 'uv.lock'
+      - 'tools/install.sh'
       - '.github/workflows/window.yml'
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
   linux:
     if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:

@@ -6,8 +6,9 @@
 # It takes the package for this computer from the release this script came with,
 # compares its SHA-256, and installs it: the .deb through apt on Ubuntu, Debian
 # and WSL2, the AppImage on other Linux systems, the application on a Mac. It
-# asks for the administrator's password for apt only. It changes no security
-# rule, touches no project, and replaces nothing that it did not put there.
+# asks for the administrator's password for apt only, and touches no project.
+# The .deb brings the exception that Ubuntu's AppArmor needs for the window, and
+# takes it away when it is removed. This script adds no other.
 #
 # In the repository this file is a template: tools/release.py fills in the two
 # values below. Everything is in functions, and the last line starts it, so a
@@ -26,6 +27,7 @@ ROOT=${MF_INSTALL_ROOT:-}
 from=
 work=
 mounted=
+part=
 aside=
 changed=
 
@@ -42,7 +44,13 @@ has() { command -v "$1" > /dev/null 2>&1; }
 clean() {
   # A replaced application goes back when the new one did not arrive.
   if [ -n "$aside" ] && [ -e "$aside" ] && [ ! -e "$app" ]; then mv "$aside" "$app"; fi
-  [ -z "$mounted" ] || hdiutil detach -quiet "$mounted" > /dev/null 2>&1 < /dev/null
+  # A copy that did not become whole.
+  [ -z "$part" ] || rm -rf "$part"
+  if [ -n "$mounted" ]; then
+    hdiutil detach -quiet "$mounted" > /dev/null 2>&1 < /dev/null \
+      || hdiutil detach -force -quiet "$mounted" > /dev/null 2>&1 < /dev/null \
+      || return
+  fi
   [ -z "$work" ] || rm -rf "$work"
 }
 
@@ -105,6 +113,10 @@ look_mac() {
   if [ "$(uname -m)" = arm64 ] || [ "$(sysctl -n hw.optional.arm64 2> /dev/null)" = 1 ]; then
     suffix=arm64.dmg
   fi
+  closed
+}
+
+closed() {
   if pgrep -f "Math Factory.app/Contents/MacOS/Math Factory" > /dev/null 2>&1; then
     stop "Math Factory is open. Quit it, then run this again."
   fi
@@ -136,11 +148,10 @@ bring() {
     file=$work/$name
     address=$HOME_PAGE/releases/download/v$VERSION/$name
     say "Downloading ..."
-    if has curl; then
-      curl -fL --retry 2 --progress-bar -o "$file" "$address" < /dev/null
-    else
-      wget -O "$file" "$address" < /dev/null
-    fi || stop "$name could not be downloaded. Is there a network? $address"
+    # The curl of a snap cannot write here; then wget may.
+    { has curl && curl -fL --retry 2 --progress-bar -o "$file" "$address" < /dev/null; } \
+      || { has wget && wget -O "$file" "$address" < /dev/null; } \
+      || stop "$name could not be downloaded. Is there a network? $address"
   fi
   wanted=$(printf '%s\n' "$SUMS" | grep "[ *]$name\$" | cut -c 1-64)
   if has sha256sum; then
@@ -155,16 +166,18 @@ bring() {
 
 install_deb() {
   if [ -n "$admin" ]; then
-    say "Your system asks for your password now."
-    # sudo asks on the terminal itself, also when this script comes through a pipe.
-    sudo -v < /dev/null || stop "Without the administrator's password the package cannot be installed."
+    say "Your system may ask for your password now."
+    # sudo asks on the terminal itself, also when this script comes through a
+    # pipe. Not `sudo -v`, which asks also those who need no password.
+    sudo true < /dev/null || stop "Without the administrator's password the package cannot be installed."
   fi
   changed=1
   # A fresh system does not know yet where its packages are.
-  apt_get -q update || say "apt could not read all of its sources. Going on."
+  apt_get -q -o DPkg::Lock::Timeout=600 update || say "apt could not read all of its sources. Going on."
   # apt reads the file as a user of its own.
   chmod 755 "$work"
-  apt_get -q -y install "$file" || stop "apt could not install the package. Its reason stands above."
+  # A fresh system updates itself first: wait for that.
+  apt_get -q -y -o DPkg::Lock::Timeout=600 install "$file" || stop "apt could not install the package. Its reason stands above."
 }
 
 apt_get() {
@@ -174,7 +187,12 @@ apt_get() {
 # On WSL2 no window starts it, so the terminal needs the two commands.
 link_commands() {
   bin=$HOME/.local/bin
-  mkdir -p "$bin"
+  mkdir -p "$bin" 2> /dev/null
+  start_with="Start it with:  mathfactory open"
+  case ":$PATH:" in
+    *":$bin:"*) ;;
+    *) start_with="Open a new terminal, then start it with:  mathfactory open" ;;
+  esac
   for command in mathfactory mh; do
     target="/opt/Math Factory/resources/runtime/bin/$command"
     link=$bin/$command
@@ -183,9 +201,12 @@ link_commands() {
     if [ -e "$link" ] || [ -L "$link" ]; then other=$link; fi
     if [ -n "$other" ]; then
       say "You have a $command already, $other. It stays. This one is $target"
+    elif ln -s "$target" "$link" 2> /dev/null; then
+      continue
     else
-      ln -s "$target" "$link"
+      say "$link could not be made."
     fi
+    [ "$command" = mh ] || start_with="Start it with:  \"$target\" open"
   done
 }
 
@@ -194,13 +215,13 @@ link_commands() {
 install_appimage() {
   folder=$HOME/Applications
   place=$folder/$name
-  changed=1
   mkdir -p "$folder" || stop "$folder could not be made."
   # Whole or not at all: a new name first, then the right one.
-  if ! { cp "$file" "$place.part" && chmod 755 "$place.part" && mv -f "$place.part" "$place"; }; then
-    rm -f "$place.part"
-    stop "$place could not be written."
-  fi
+  part=$place.part
+  { cp "$file" "$part" && chmod 755 "$part" && mv -f "$part" "$place"; } \
+    || stop "$place could not be written."
+  part=
+  changed=1
   menu_entry
 }
 
@@ -226,13 +247,13 @@ menu_entry() {
       ;;
   esac
   icon=$data/icons/hicolor/1024x1024/apps/mathfactory-window.png
-  mkdir -p "$data/applications" "${icon%/*}"
+  mkdir -p "$data/applications" "${icon%/*}" 2> /dev/null
   (cd "$work" && "$place" --appimage-extract .DirIcon && "$place" --appimage-extract 'usr/share/icons/*') \
     > /dev/null 2>&1 < /dev/null
-  cat "$work/squashfs-root/.DirIcon" > "$icon" 2> /dev/null
+  cp "$work/squashfs-root/.DirIcon" "$icon" 2> /dev/null
   way=
   fuse || way=" --appimage-extract-and-run"
-  cat > "$entry" << END
+  cat > "$work/mathfactory.desktop" << END
 [Desktop Entry]
 Type=Application
 Name=Math Factory
@@ -244,6 +265,15 @@ Categories=Science;
 StartupWMClass=mathfactory
 $mark$place
 END
+  # Whole or not at all, here too. The entry of before still starts the version
+  # of before, so both stay when the new one cannot be written.
+  part=$entry.part
+  if ! { cp "$work/mathfactory.desktop" "$part" && mv -f "$part" "$entry"; } 2> /dev/null; then
+    say "The menu entry could not be written: $entry"
+    start_with="Start it: $place"
+    return
+  fi
+  part=
   if has update-desktop-database; then update-desktop-database "$data/applications" > /dev/null 2>&1; fi
   # The version before, if this script put it there.
   case $before in
@@ -273,16 +303,16 @@ install_mac() {
     || stop "$name could not be opened."
   new="$folder/.Math Factory.new.app"
   rm -rf "$new"
-  if ! ditto "$mounted/Math Factory.app" "$new"; then
-    rm -rf "$new"
-    stop "Math Factory could not be copied to $folder."
-  fi
+  part=$new
+  ditto "$mounted/Math Factory.app" "$new" || stop "Math Factory could not be copied to $folder."
+  closed
   if [ -e "$app" ]; then
     aside="$folder/.Math Factory.old.app"
     rm -rf "$aside"
     mv "$app" "$aside" || stop "The earlier Math Factory could not be replaced."
   fi
   mv "$new" "$app" || stop "Math Factory could not be put into $folder."
+  part=
   changed=1
   [ -z "$aside" ] || rm -rf "$aside"
 }
@@ -306,6 +336,10 @@ main() {
   done
   look
   choose
+  # Under sudo the home folder is the administrator's.
+  if [ "$kind" != deb ] && [ "$(id -u)" = 0 ] && [ "${SUDO_USER:-root}" != root ]; then
+    stop "Run this without sudo. It asks for the password itself where it needs one."
+  fi
   admin=
   case $kind in
     deb | wsl)
@@ -331,7 +365,7 @@ main() {
   say ""
 
   trap clean EXIT
-  trap 'exit 1' HUP INT TERM
+  trap 'stop "Stopped."' HUP INT TERM
   work=$(mktemp -d "${TMPDIR:-/tmp}/mathfactory.XXXXXX") || stop "There is no place for temporary files."
   bring
   case $kind in
@@ -342,11 +376,6 @@ main() {
     wsl)
       install_deb
       link_commands
-      start_with="Start it with:  mathfactory open"
-      case ":$PATH:" in
-        *":$HOME/.local/bin:"*) ;;
-        *) start_with="Open a new terminal, then start it with:  mathfactory open" ;;
-      esac
       ;;
     appimage)
       start_with="Start Math Factory from your applications."

@@ -25,7 +25,7 @@ NAMES = {
     "intel": "MathFactory-9.8.7-x64.dmg",
 }
 REAL = "cat chmod cp cut env grep head ln ls mkdir mktemp mv readlink rm sed sh"
-REAL += " sha256sum touch"
+REAL += " sha256sum touch true"
 OS = {
     "ubuntu": 'NAME="Ubuntu"\nPRETTY_NAME="Ubuntu 24.04 LTS"\nID=ubuntu\nID_LIKE=debian\n',
     "debian": 'PRETTY_NAME="Debian 12"\nID=debian\n',
@@ -66,7 +66,7 @@ class Computer:
         if system == "Linux":
             (self.root / "etc/os-release").write_text(OS[distro])
             self.kernel("6.8.0-generic")
-            self.program("sudo", 'if [ "$1" = -v ]; then exit 0; fi; exec "$@"')
+            self.program("sudo", 'exec "$@"')
             self.program("apt-get", "exit 0")
             (self.root / "usr/lib64").mkdir(parents=True)
             (self.root / "usr/lib64/libfuse.so.2").write_text("")
@@ -176,7 +176,9 @@ def test_a_debian_system_gets_the_deb_through_apt(tmp_path, distro):
     assert "Start Math Factory from your applications" in done.stdout
     # Administrator's rights for apt only.
     for call in pc.called("sudo"):
-        assert call == "sudo -v" or "apt-get" in call
+        assert call == "sudo true" or "apt-get" in call
+    # A fresh system updates itself first: wait for it.
+    assert "DPkg::Lock::Timeout=" in installed[0]
     assert not (pc.home / ".local").exists()
 
 
@@ -222,8 +224,21 @@ def test_a_command_from_elsewhere_stays(tmp_path, kind):
         assert own.read_text() == "mine"
     elif kind == "link":
         assert os.readlink(own) == "/nowhere/mathfactory"
+    # The line at the end starts this one, not the other.
+    started = done.stdout.split("Done")[1]
+    assert '"/opt/Math Factory/resources/runtime/bin/mathfactory" open' in started
     # The other command is not concerned.
     assert (pc.home / ".local/bin/mh").is_symlink()
+
+
+def test_wsl2_where_the_commands_cannot_be_put(tmp_path):
+    pc = Computer(tmp_path)
+    pc.kernel("5.15.167.4-microsoft-standard-WSL2")
+    (pc.home / ".local").write_text("in the way")
+    done = pc.run()
+    assert done.returncode == 0
+    started = done.stdout.split("Done")[1]
+    assert '"/opt/Math Factory/resources/runtime/bin/mathfactory" open' in started
 
 
 @pytest.mark.parametrize(
@@ -312,6 +327,29 @@ def test_a_menu_entry_of_the_persons_own_stays(tmp_path):
     assert pc.entry.read_text() == "[Desktop Entry]\nExec=/mine\n"
 
 
+@pytest.mark.parametrize("broken", ["entry", "folder"])
+def test_a_menu_entry_that_cannot_be_written(tmp_path, broken):
+    """The old entry still starts the old file, so that one stays."""
+    pc = Computer(tmp_path, distro="fedora")
+    folder = pc.home / "Applications"
+    assert pc.run().returncode == 0
+    old = folder / "MathFactory-9.8.6-x86_64.AppImage"
+    (folder / NAMES["appimage"]).rename(old)
+    before = pc.entry.read_text().replace("9.8.7", "9.8.6")
+    pc.entry.write_text(before)
+    real = os.readlink(pc.bin / "mv")
+    if broken == "entry":
+        pc.program("mv", f'case "$*" in *desktop*) exit 1;; esac; exec {real} "$@"')
+    else:
+        pc.entry.parent.chmod(0o555)
+    done = pc.run()
+    pc.entry.parent.chmod(0o755)
+    assert done.returncode == 0 and old.exists()
+    assert pc.entry.read_text() == before
+    assert [p.name for p in pc.entry.parent.iterdir()] == [pc.entry.name]
+    assert f"Start it: {folder / NAMES['appimage']}" in done.stdout
+
+
 def test_a_home_folder_that_a_menu_entry_cannot_name(tmp_path):
     pc = Computer(tmp_path, distro="fedora")
     pc.home = tmp_path / "50% $HOME"
@@ -379,6 +417,25 @@ def test_a_mac_with_math_factory_open_is_asked_to_quit_it(tmp_path):
     assert not pc.called("curl")
 
 
+def test_a_mac_where_math_factory_is_opened_during_the_download(tmp_path):
+    pc = Computer(tmp_path, "Darwin", "arm64")
+    app = pc.root / "Applications/Math Factory.app"
+    app.mkdir()
+    pc.program("pgrep", 'grep -q "^curl" "$CALLS"')
+    refused(pc.run(), "Quit")
+    assert [p.name for p in app.parent.iterdir()] == [app.name]
+    assert not list(app.iterdir())
+
+
+def test_a_mac_that_does_not_let_go_of_the_volume(tmp_path):
+    pc = Computer(tmp_path, "Darwin", "arm64")
+    body = (pc.bin / "hdiutil").read_text().split("\n", 2)[2]
+    pc.program("hdiutil", body + 'if [ "$1" = detach ]; then [ "$2" = -force ]; fi')
+    done = pc.run()
+    assert done.returncode == 0 and "cannot remove" not in done.stderr
+    assert "-force" in pc.called("hdiutil")[-1]
+
+
 def test_a_mac_without_apples_tools_is_offered_them_last(tmp_path):
     pc = Computer(tmp_path, "Darwin", "arm64")
     pc.program("xcode-select", '[ "$1" = --install ]')
@@ -436,6 +493,15 @@ def test_wget_where_there_is_no_curl(tmp_path):
     refused(pc.run(), "curl")
 
 
+def test_wget_where_curl_fails(tmp_path):
+    """The curl of a snap sees another /tmp and cannot write the file."""
+    pc = Computer(tmp_path)
+    pc.program("curl", "exit 23")
+    pc.program("wget", pc.fetch("-O"))
+    assert pc.run().returncode == 0
+    assert pc.called("curl") and pc.called("wget")
+
+
 def test_no_network(tmp_path):
     pc = Computer(tmp_path)
     pc.program("curl", 'touch "$TMPDIR/half"; exit 6')
@@ -454,6 +520,34 @@ def test_no_password_or_no_sudo_changes_nothing(tmp_path):
     refused(pc.run(), "sudo")
     # Known before the download.
     assert not pc.called("curl")
+
+
+def test_the_whole_script_under_sudo_is_refused(tmp_path):
+    """`curl … | sudo sh`: it would all go into the administrator's home."""
+    for distro in ("ubuntu", "fedora"):
+        pc = Computer(tmp_path / distro, distro=distro)
+        pc.program("id", "echo 0")
+        if distro == "ubuntu":
+            # The .deb goes to the same place either way; the commands do not.
+            assert pc.run(SUDO_USER="person").returncode == 0
+            pc.kernel("5.15.167.4-microsoft-standard-WSL2")
+        refused(pc.run(SUDO_USER="person"), "without sudo")
+        # Somebody who is the administrator all the time.
+        assert pc.run(SUDO_USER="root").returncode == 0
+
+
+def test_an_interrupt_leaves_nothing_behind(tmp_path):
+    stopping = 'case "$2" in *{end}) echo half > "$2"; kill -INT $PPID; exit 1;; esac'
+    pc = Computer(tmp_path / "linux", distro="fedora")
+    real = os.readlink(pc.bin / "cp")
+    pc.program("cp", stopping.format(end=".part") + f'; exec {real} "$@"')
+    done = pc.run()
+    assert done.returncode == 1 and "Stopped." in done.stderr
+    assert not list((pc.home / "Applications").iterdir())
+    pc = Computer(tmp_path / "mac", "Darwin", "arm64")
+    pc.program("ditto", 'mkdir "$2"; kill -INT $PPID; exit 1')
+    refused(pc.run(), "Stopped.")
+    assert not list((pc.root / "Applications").iterdir())
 
 
 def test_apt_fails(tmp_path):

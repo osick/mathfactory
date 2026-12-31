@@ -141,6 +141,8 @@ def test_a_run_on_the_mac_starts_with_its_label_and_another_label_does_not_stop_
     assert "github.event.label.name" in group
     mac = jobs.split("\n  macos:\n")[1].split("steps:")[0]
     assert "github.event.label.name == 'macos'" in mac
+    # The script is tested on real systems by this workflow.
+    assert "      - 'tools/install.sh'\n" in head
     wsl = (ROOT / ".github/workflows/wsl.yml").read_text()
     assert "types: [labeled]" in wsl
     assert "github.event.label.name == 'wsl'" in wsl

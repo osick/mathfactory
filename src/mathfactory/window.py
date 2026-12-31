@@ -121,6 +121,6 @@ def start(command: list[str], args: list[str]) -> None:
 
 MISSING = (
     "The Math Factory window is not installed.\n"
-    "  Install it: see the install guide, section 'The window'.\n"
+    "  Install it: run the line of the install guide.\n"
     "  Or open the project in a browser: mathfactory open --browser"
 )

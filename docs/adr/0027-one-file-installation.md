@@ -42,7 +42,7 @@ Installing still took choosing a file, a command for it, and on WSL2 uv, a wheel
 - **One script, `tools/install.sh`, for all systems.** It picks one of the packages above and installs it, and the same line updates. *Release* fills in the version and the checksums and attaches it. The line takes it from `releases/latest`, so a release is published as a full one, not as a pre-release.
 - **WSL2 uses the `.deb`.** The installed `mathfactory` finds the pi beside it, and `mathfactory open` there serves the browser of Windows with the Partner.
 - **The `.deb` names `libasound2` and `libgbm1`.** A bare Ubuntu lacks them, and neither the window nor pi starts without them.
-- **The rules of this record hold for the script too:** no exception for a sandbox, nothing of the person's replaced, the administrator's rights for `apt` only. The checksum finds a damaged file; it does not replace a signature.
+- **The rules of this record hold for the script too:** no exception for the Partner's sandbox, nothing of the person's replaced, the administrator's rights for `apt` only. The checksum finds a damaged file; it does not replace a signature.
 
 Not taken: package managers (another line, an account or a key for each) and PyPI (brings neither the window nor pi).
 
