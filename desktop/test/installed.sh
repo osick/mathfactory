@@ -9,7 +9,13 @@ cd "$(dirname "$0")/.."
 user=mf-trial
 resources="/opt/Math Factory/resources"
 
-sudo apt-get install -y ./dist/MathFactory-*-amd64.deb > /dev/null
+# By the install script, through a pipe, as the line on the install page does it.
+files=$(mktemp -d)
+cp dist/MathFactory-*-amd64.deb "$files"
+(cd "$files" && sha256sum MathFactory-* > SHA256SUMS)
+chmod 755 "$files"
+cat ../tools/install.sh | sh -s -- --from "$files"
+rm -rf "$files"
 sudo useradd -m "$user" 2> /dev/null || true
 
 as_user() {
@@ -35,9 +41,7 @@ starts() {
 }
 
 doctor() {
-  as_user MF_WINDOW_PI="$resources/pi/bin/pi" \
-    MF_WINDOW_NODE="/opt/Math Factory/mathfactory-window" \
-    "$resources/runtime/bin/mathfactory" doctor "$@" || true
+  as_user "$resources/runtime/bin/mathfactory" doctor "$@" || true
 }
 state() {
   doctor --json | node -e '
@@ -49,7 +53,7 @@ echo "== The window from the .deb, with Chromium's own sandbox on"
 starts mathfactory-window
 
 echo "== The doctor"
-for name in Git Python Window MathHarness; do
+for name in Git Python Window MathHarness "pi, for the Partner"; do
   test "$(state "$name")" = ok || { echo "$name is not there"; doctor; exit 1; }
 done
 
