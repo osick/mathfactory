@@ -1,6 +1,6 @@
 # Reviews, publications and co-authors
 
-[All pages](README.md) · Before: [Settings and Help](settings.md) · Next: [Privacy and safety](privacy.md)
+[All pages](README.md) · Before: [Settings and Help](settings.md) · Next: [Install: details](install-details.md)
 
 Statements, proofs, signatures and machine checks are in the project's Git repository, and your co-authors get them from there like any other file. Math Factory adds what happens outside: a review you received from a person, a publication, a journal's decision. These are files in the project too, in `.mathfactory/records/`, so co-authors see them after a merge.
 

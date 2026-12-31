@@ -56,7 +56,7 @@ An editor that is not installed is marked "(not found)"; choosing it shows the f
 
 ## Installation
 
-The same report as `mathfactory doctor`, for the project shown: what is installed, what is missing, and how to get it. **Check again** runs it again. Below it stands what you can still set up, with a button or a link for each: the sandbox, a model, Lean, and `mh` for the terminal. The [first page](install.md#the-first-page) shows the same list once.
+The same report as `mathfactory doctor`, for the project shown: what is installed, what is missing, and how to get it. **Check again** runs it again. Below it stands what you can still set up, with a button or a link for each: the sandbox, a model, Lean, and `mh` for the terminal. The [first page](install.md#the-first-start) shows the same list once.
 
 ## Help
 

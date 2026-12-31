@@ -4,7 +4,7 @@ The pages below are for people who do mathematics with Math Factory. Each descri
 
 **Start here**
 
-1. [Install](install.md): what your computer needs, each step for your system, and what works without the optional pieces.
+1. [Install](install.md): one line, and what the first start shows.
 2. [Your first project](first-project.md): look at an example, then take a small question from the problem to a signed proof.
 3. [The Workbench](first-steps.md): the seven stages and what you can do in each.
 
@@ -22,6 +22,7 @@ The pages below are for people who do mathematics with Math Factory. Each descri
 
 **To look something up**
 
-10. [Privacy and safety](privacy.md): where your data is, what leaves the computer, which projects to trust.
-11. [When something does not work](troubleshooting.md): messages, what they mean, what to do. Frequent questions.
-12. [Words](glossary.md): statement, status, solid, seal, route and the others.
+10. [Install: details and special cases](install-details.md): what your computer needs, what works without the optional pieces, each way by hand.
+11. [Privacy and safety](privacy.md): where your data is, what leaves the computer, which projects to trust.
+12. [When something does not work](troubleshooting.md): messages, what they mean, what to do. Frequent questions.
+13. [Words](glossary.md): statement, status, solid, seal, route and the others.

@@ -114,6 +114,38 @@ def test_links_from_the_program_lead_to_a_page():
         assert (ROOT / place).is_file(), place
 
 
+LINE = (
+    "curl -fsSL https://github.com/osick/mathfactory/releases/latest/download/"
+    "install.sh | sh"
+)
+
+
+def test_installing_is_one_line_and_the_same_everywhere():
+    page = (ROOT / "docs/guide/install.md").read_text()
+    blocks = re.findall(r"^```\w*\n(.*?)^```", page, re.MULTILINE | re.DOTALL)
+    assert blocks[0] == LINE + "\n"
+    # One screen and a half. What not everybody needs is on the other page.
+    assert len(page.splitlines()) <= 70 and len(blocks) <= 4
+    assert f"```bash\n{LINE}\n```" in (ROOT / "README.md").read_text()
+    site = (ROOT / "docs/site/index.html").read_text()
+    assert LINE in re.sub(r"\s+", " ", site)
+    # The file is there under this name: Release attaches it.
+    release = (ROOT / ".github/workflows/release.yml").read_text()
+    assert "installer files > install.sh" in release
+    script = (ROOT / "tools/install.sh").read_text()
+    assert LINE in script
+    details = re.search(r"^DETAILS=\$HOME_PAGE/blob/main/(\S+)$", script, re.MULTILINE)
+    assert details and (ROOT / details[1]).is_file()
+
+
+def test_the_program_links_to_headings_that_are_there():
+    text = (ROOT / "src/mathfactory/static/setup.js").read_text()
+    links = re.findall(r'GUIDE \+ "([\w-]+\.md)#([\w-]+)"', text)
+    assert len(links) >= 2
+    for file, anchor in links:
+        assert anchor in anchors(ROOT / "docs/guide" / file), f"{file}#{anchor}"
+
+
 # The other repositories of the same account, which the pages may name beside
 # this one.
 OTHERS = {"mathharness", "mathharness-examples"}

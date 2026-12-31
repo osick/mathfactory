@@ -44,7 +44,7 @@ test("Ubuntu's exception, only where it is needed, as the guide has it", () => {
   assert.deepEqual([found.packages, found.exception], [[], true]);
   assert.doesNotMatch(found.lines, /install -y/);
   const guide = fs.readFileSync(
-    path.join(__dirname, "../../docs/guide/install.md"),
+    path.join(__dirname, "../../docs/guide/install-details.md"),
     "utf8",
   );
   const profiles = found.lines.match(/^(abi|profile) .*$/gm);

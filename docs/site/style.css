@@ -57,11 +57,13 @@ video {
 }
 code {
   font: 0.9em var(--mono);
+  overflow-wrap: anywhere;
 }
 pre {
   margin: 1.2rem 0;
   padding: 0.9rem 1.1rem;
-  overflow-x: auto;
+  /* A long line is read whole, and copied it is still one line. */
+  white-space: pre-wrap;
   background: var(--shade);
   border-radius: 8px;
   line-height: 1.5;
@@ -286,6 +288,9 @@ figcaption {
 }
 .book li {
   margin: 0.3rem 0;
+}
+.book table code {
+  overflow-wrap: normal;
 }
 .book table {
   display: block;
