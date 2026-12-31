@@ -1,0 +1,100 @@
+{
+  "name": "erdos-straus",
+  "title": "Is 4/n always a sum of three unit fractions?",
+  "problem": "",
+  "problem_frozen": true,
+  "goals": [
+    "main"
+  ],
+  "goal_reached": false,
+  "progress": {
+    "solid": 8,
+    "total": 11
+  },
+  "counts": {
+    "definition": 1,
+    "verified": 8,
+    "open": 2,
+    "reviewed": 1,
+    "cited": 1
+  },
+  "spent": {
+    "usd": 7.11,
+    "runs": 12,
+    "hours": 0.25
+  },
+  "next": [
+    {
+      "action": "prove",
+      "node": "mordell-classes",
+      "why": "a conjecture the goal rests on: prove it, refute it, or route around it"
+    },
+    {
+      "action": "prove",
+      "node": "main",
+      "why": "open; its plan rests on 2 statement(s) that are not solid yet"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "even",
+      "kind": "lemma",
+      "title": "Every even integer is solvable",
+      "status": "verified",
+      "status_text": "verified (Lean)",
+      "how": "Lean",
+      "solid": true,
+      "notes": [],
+      "weak": [],
+      "statement": "Every even integer $n \\ge 2$ is [[solvable]].",
+      "proof": "Write $n = 2m$ with $m \\ge 1$. Then\n\n$$\\frac{4}{n} = \\frac{2}{m} = \\frac{1}{m} + \\frac{1}{2m} + \\frac{1}{2m},$$\n\nbecause $\\frac{1}{2m} + \\frac{1}{2m} = \\frac{1}{m}$. The denominators $m, 2m, 2m$ are positive integers.",
+      "sections": {},
+      "uses": [
+        "solvable"
+      ],
+      "used_by": [
+        "reduction"
+      ],
+      "missing_uses": [],
+      "error": "",
+      "source": "",
+      "lean": [
+        "ErdosStraus.even"
+      ],
+      "check": "",
+      "bounds": "",
+      "on_route": true,
+      "is_goal": false,
+      "file": "blueprint/even.md",
+      "checks": [
+        {
+          "kind": "review",
+          "verdict": "pass",
+          "by": "claude (headless, blind)",
+          "at": "2026-11-17T15:46:44Z",
+          "model": "claude-fable-5-2",
+          "current": false,
+          "file": "checks/even/20261117T154644Z-review.md",
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "route": [
+    "solvable",
+    "even",
+    "three-mod-four",
+    "multiples",
+    "two-mod-three",
+    "five-mod-eight",
+    "reduction",
+    "mod-five-seven",
+    "mordell-classes",
+    "one-mod-24",
+    "main"
+  ],
+  "journal": [],
+  "generated_at": "2026-12-12T19:41:09Z",
+  "version": "1.0.0a3",
+  "runs": []
+}

@@ -1,0 +1,100 @@
+name: Release
+# A version tag builds everything and collects it in a DRAFT release. Nobody
+# sees a draft but a maintainer, who reads it and publishes it, or not.
+# A pull request that changes the packaging builds the same Python files, and
+# drafts nothing.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - CHANGELOG.md
+      - tools/release.py
+      - desktop/package.json
+      - .github/workflows/release.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'uv>=0.9,<1'
+      - name: Tag, versions and changelog agree
+        env:
+          TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: python tools/release.py check ${TAG:+"$TAG"}
+      - name: Build twice and compare
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          uv build --out-dir dist
+          uv build --out-dir again
+          for file in dist/mathfactory-*; do cmp "$file" "again/$(basename "$file")"; done
+      - name: The exact versions it was tested with
+        run: |
+          uv lock --check
+          uv export --quiet --locked --no-dev --no-emit-project --output-file dist/requirements.txt
+      - name: Known vulnerabilities in what is installed
+        run: uvx pip-audit --requirement dist/requirements.txt --disable-pip
+      - name: The wheel installs with those versions and starts
+        run: |
+          uv venv try
+          uv pip install --python try --require-hashes -r dist/requirements.txt
+          uv pip install --python try --no-deps dist/mathfactory-*.whl
+          try/bin/mathfactory --help > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python
+          path: |
+            dist/mathfactory-*
+            dist/requirements.txt
+          if-no-files-found: error
+
+  window:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: python
+    uses: ./.github/workflows/window.yml
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [python, window]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - name: One list of checksums
+        run: |
+          cd files
+          rm -f SHA256SUMS-*.txt
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - name: Draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 tools/release.py notes > notes.md
+          gh release create "$TAG" files/* --draft --prerelease --verify-tag \
+            --title "Math Factory ${TAG#v}" --notes-file notes.md

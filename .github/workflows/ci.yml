@@ -1,0 +1,284 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src tests tools
+      - run: ruff format --check src tests tools
+      - run: mypy
+      - name: The lock file and the versions agree
+        run: |
+          python -m pip install 'uv>=0.9,<1'
+          uv lock --check
+          python tools/release.py check
+      - name: Check browser scripts parse
+        run: |
+          for file in src/mathfactory/static/*.js src/mathfactory/static/partner/*.js; do
+            node --check "$file"
+          done
+      - name: Unit tests of browser scripts
+        run: node --test tests/js/*.test.js
+      # The desktop shell without Electron itself: the window test is opt-in
+      # (tests/test_desktop.py) and needs `npm install` in desktop/.
+      - name: Desktop shell scripts and their unit tests
+        run: |
+          for file in desktop/*.js; do node --check "$file"; done
+          node --test desktop/test/*.test.js
+      # The pi package's rules as plain functions. With pi itself they run in the `agent` job.
+      - name: Unit tests of the pi package
+        run: node --test pi-math/test/gate.test.js pi-math/test/harness.test.js pi-math/test/literature.test.js pi-math/test/openmath.test.js
+
+  # The website, to look at. Nothing is put online (docs/dev/website.md).
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/site.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist/site
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+
+  # The installed application on a clean machine, as a user would get it:
+  # a wheel installed with uv, MathHarness beside it, then doctor and open.
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness
+          ref: 9222912f6254cd68f6997b9bfea816e113b73c3c
+          path: upstream
+          persist-credentials: false
+      - run: python -m pip install 'uv>=0.9,<1'
+      - name: Build and install as a tool
+        run: |
+          uv build --wheel --out-dir dist
+          unzip -l dist/mathfactory-*.whl | grep -q 'mathfactory/pi-math/extensions/math.ts'
+          unzip -l dist/mathfactory-*.whl | grep -q 'mathfactory/pi-math/extensions/signin.ts'
+          unzip -l dist/mathfactory-*.whl | grep -q 'mathfactory/pi-math/lib/fence-check.mjs'
+          uv tool install dist/mathfactory-*.whl
+          uv tool install ./upstream
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Doctor finds MathHarness and reads the example
+        run: |
+          cd "$RUNNER_TEMP"
+          mathfactory doctor "$GITHUB_WORKSPACE/upstream/examples/erdos-straus" --json > doctor.json || true
+          python - <<'PY'
+          import json
+          checks = {c["name"]: c["state"] for c in json.load(open("doctor.json"))["checks"]}
+          print(checks)
+          for name in ("Python", "Git", "MathHarness", "Project", "MathHarness reads it"):
+              assert checks[name] == "ok", name
+          PY
+      - name: Open serves the example behind its private link
+        run: |
+          cd "$RUNNER_TEMP"
+          mathfactory open "$GITHUB_WORKSPACE/upstream/examples/erdos-straus" --no-browser > open.log 2>&1 &
+          for i in $(seq 1 50); do grep -q '^http' open.log && break; sleep 0.2; done
+          link=$(grep '^http' open.log)
+          base=${link%%/#*}
+          token=${link#*#}
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$base/api/projects")" = 401
+          curl -sf -H "Authorization: Bearer $token" "$base/api/projects/erdos-straus/graph" | python -c 'import json, sys; g = json.load(sys.stdin); assert g["nodes"] and not g["errors"]'
+          curl -sf "$base/static/cytoscape/cytoscape.min.js" > /dev/null
+          kill %1
+
+  # Full suite against the pinned MathHarness revision and examples, with Firefox.
+  # This is the job that carries the coverage gate, because only it runs every test.
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness
+          ref: 9222912f6254cd68f6997b9bfea816e113b73c3c
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness-examples
+          ref: d02d08475a75589d98e11611bd069b17464b65ae
+          path: examples
+          sparse-checkout: five-over-n
+          persist-credentials: false
+      # pi itself, for the Partner at work. Its model is scripted: no provider is called.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: pi-math/package-lock.json
+      # What the sandbox around the Partner's programs needs (ADR 0026), as the
+      # install guide says it.
+      - name: The system's part of the sandbox
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap socat ripgrep
+          tools/ubuntu-sandbox.sh
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - run: python -m pip install -e '.[dev,browser]' ./upstream
+      - run: python -m playwright install --with-deps firefox
+      - name: Run all tests with the coverage gate
+        run: |
+          export MF_MH="$(command -v mh)"
+          export MF_ERDOS="$PWD/upstream/examples/erdos-straus"
+          export MF_FIVE="$PWD/examples/five-over-n"
+          export MF_FENCE=1
+          export MF_FIREFOX="$(python -c 'from playwright.sync_api import sync_playwright as s; p = s().start(); print(p.firefox.executable_path); p.stop()' 2>/dev/null)"
+          python -m pytest -q tests --cov --cov-report=term --cov-report=xml --cov-fail-under=80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  # The pi package with pi itself, on a practice project made by `mh init`.
+  # The model is scripted and runs in the test: no provider is called.
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: pi-math/package-lock.json
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness
+          ref: 9222912f6254cd68f6997b9bfea816e113b73c3c
+          path: upstream
+          persist-credentials: false
+      - run: python -m pip install ./upstream
+      # What the sandbox around the Partner's programs needs (ADR 0026), as the
+      # install guide says it.
+      - name: The system's part of the sandbox
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap socat ripgrep
+          tools/ubuntu-sandbox.sh
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - name: pi with the package and a scripted model
+        run: |
+          export MF_MH="$(command -v mh)" MF_FENCE=1
+          node --test --test-reporter=spec pi-math/test/*.test.js | tee agent.txt
+          # They must have run, not been skipped.
+          grep -q "^ℹ skipped 0" agent.txt
+          grep -q "^ℹ fail 0" agent.txt
+
+  # The window itself (Electron) on a virtual display: a project opened from
+  # its menu, a project handed over by `mathfactory open`, and the page that
+  # says what is missing.
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness
+          ref: 9222912f6254cd68f6997b9bfea816e113b73c3c
+          path: upstream
+          persist-credentials: false
+      - run: python -m pip install -e '.[dev,browser]' ./upstream
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+      - run: npm ci --prefix desktop
+      # What the sandbox around the Partner's programs needs (ADR 0026), as the
+      # install guide says it.
+      - name: The system's part of the sandbox
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap socat ripgrep
+          tools/ubuntu-sandbox.sh
+      # The window with the pi it brings along (ADR 0025).
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - run: npm run --prefix desktop bring-pi
+      # Python and the two commands, which the package brings along (ADR 0027).
+      - run: python -m pip install 'uv>=0.9,<1'
+      - run: npm run --prefix desktop bring-python
+      - name: Window tests
+        run: |
+          export MF_FENCE=1
+          export MF_ELECTRON="$PWD/desktop/node_modules/.bin/electron"
+          export MF_MH="$(command -v mh)"
+          export MF_ERDOS="$PWD/upstream/examples/erdos-straus"
+          set -o pipefail  # a failed test fails the step, also behind tee
+          python -m pytest -q -p no:cacheprovider tests/test_desktop.py -rs | tee window.txt
+          # They must have run, not been skipped.
+          if grep -q -i "skipped" window.txt; then exit 1; fi

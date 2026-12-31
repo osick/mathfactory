@@ -1,0 +1,1721 @@
+{
+ "schema_version": "mf/graph/1",
+ "project": "demo",
+ "revision": {
+  "kind": "live",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "harness_version": "test",
+  "shared": false
+ },
+ "rules": {
+  "version": "mf/graph-rules/2",
+  "values": [
+   "failed",
+   "disputed",
+   "stale",
+   "missing",
+   "unknown",
+   "partial",
+   "established",
+   "not_applicable"
+  ],
+  "facets": [
+   {
+    "id": "stated",
+    "label": "Stated",
+    "owner": "harness",
+    "closure": true
+   },
+   {
+    "id": "proved",
+    "label": "Proved",
+    "owner": "harness",
+    "closure": true
+   },
+   {
+    "id": "certified",
+    "label": "Certified",
+    "owner": "harness",
+    "closure": true
+   },
+   {
+    "id": "aligned",
+    "label": "Aligned",
+    "owner": "harness",
+    "closure": true
+   },
+   {
+    "id": "computed",
+    "label": "Computed",
+    "owner": "harness",
+    "closure": false
+   },
+   {
+    "id": "attested",
+    "label": "Attested",
+    "owner": "owner",
+    "closure": false
+   },
+   {
+    "id": "novelty",
+    "label": "Novelty assessed",
+    "owner": "owner",
+    "closure": false
+   },
+   {
+    "id": "reviewed",
+    "label": "Reviewed",
+    "owner": "external",
+    "closure": false
+   },
+   {
+    "id": "disseminated",
+    "label": "Disseminated",
+    "owner": "external",
+    "closure": false
+   },
+   {
+    "id": "published",
+    "label": "Published",
+    "owner": "external",
+    "closure": false
+   }
+  ],
+  "levels": {
+   "solved": [
+    "stated",
+    "proved"
+   ],
+   "certified": [
+    "stated",
+    "proved",
+    "certified"
+   ],
+   "reviewed": [
+    "stated",
+    "proved",
+    "reviewed"
+   ],
+   "published": [
+    "stated",
+    "proved",
+    "published"
+   ]
+  },
+  "edges": {
+   "states": {
+    "family": "structure",
+    "authority": "harness"
+   },
+   "decomposes_into": {
+    "family": "structure",
+    "authority": "owner"
+   },
+   "depends_on": {
+    "family": "proof",
+    "authority": "harness"
+   },
+   "proved_by": {
+    "family": "realization",
+    "authority": "harness"
+   },
+   "formalized_by": {
+    "family": "realization",
+    "authority": "harness"
+   },
+   "computed_by": {
+    "family": "realization",
+    "authority": "harness"
+   },
+   "written_up_in": {
+    "family": "realization",
+    "authority": "owner"
+   },
+   "published_as": {
+    "family": "realization",
+    "authority": "external"
+   },
+   "examined_by": {
+    "family": "evidence",
+    "authority": "harness"
+   },
+   "certified_by": {
+    "family": "evidence",
+    "authority": "harness"
+   },
+   "rerun_by": {
+    "family": "evidence",
+    "authority": "harness"
+   },
+   "assessed_by": {
+    "family": "evidence",
+    "authority": "owner"
+   },
+   "attested_by": {
+    "family": "evidence",
+    "authority": "owner"
+   },
+   "reviewed_by": {
+    "family": "evidence",
+    "authority": "external"
+   },
+   "disseminated_by": {
+    "family": "evidence",
+    "authority": "external"
+   },
+   "decided_by": {
+    "family": "evidence",
+    "authority": "external"
+   },
+   "discovered_via": {
+    "family": "lineage",
+    "authority": "owner"
+   },
+   "discussed_in": {
+    "family": "lineage",
+    "authority": "owner"
+   },
+   "related_to": {
+    "family": "inventory",
+    "authority": "owner"
+   },
+   "includes": {
+    "family": "inventory",
+    "authority": "owner"
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "artifact:blueprint/L.md",
+   "type": "artifact",
+   "kind": "blueprint",
+   "title": "blueprint/L.md",
+   "version": null,
+   "attrs": {},
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "artifact:blueprint/M.md",
+   "type": "artifact",
+   "kind": "blueprint",
+   "title": "blueprint/M.md",
+   "version": null,
+   "attrs": {},
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "artifact:blueprint/T.md",
+   "type": "artifact",
+   "kind": "blueprint",
+   "title": "blueprint/T.md",
+   "version": null,
+   "attrs": {},
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "check:checks/D/2026-01-01T00:00:00Z-lean.md",
+   "type": "evidence",
+   "kind": "lean",
+   "title": "lean: pass",
+   "version": null,
+   "attrs": {
+    "outcome": "pass",
+    "current": true,
+    "by": "synthetic",
+    "at": "2026-01-01T00:00:00Z"
+   },
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "check:checks/L/2026-01-01T00:00:00Z-lean.md",
+   "type": "evidence",
+   "kind": "lean",
+   "title": "lean: pass",
+   "version": null,
+   "attrs": {
+    "outcome": "pass",
+    "current": true,
+    "by": "synthetic",
+    "at": "2026-01-01T00:00:00Z"
+   },
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "check:checks/L/2026-01-01T00:00:00Z-review.md",
+   "type": "evidence",
+   "kind": "review",
+   "title": "review: pass",
+   "version": null,
+   "attrs": {
+    "outcome": "pass",
+    "current": true,
+    "by": "synthetic",
+    "at": "2026-01-01T00:00:00Z"
+   },
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "check:checks/T/2026-01-01T00:00:00Z-review.md",
+   "type": "evidence",
+   "kind": "review",
+   "title": "review: pass",
+   "version": null,
+   "attrs": {
+    "outcome": "pass",
+    "current": true,
+    "by": "synthetic",
+    "at": "2026-01-01T00:00:00Z"
+   },
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "check:checks/x/2026-01-01T00:00:00Z-review.md",
+   "type": "evidence",
+   "kind": "review",
+   "title": "review: pass",
+   "version": null,
+   "attrs": {
+    "outcome": "pass",
+    "current": false,
+    "by": "synthetic",
+    "at": "2026-01-01T00:00:00Z"
+   },
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "claim:D",
+   "type": "claim",
+   "kind": "definition",
+   "title": "Synthetic D",
+   "version": null,
+   "attrs": {
+    "status": "definition",
+    "status_text": "definition",
+    "solid": true,
+    "how": "",
+    "is_goal": false,
+    "on_route": null,
+    "bounds": "",
+    "notes": [],
+    "missing_uses": [],
+    "lean": [
+     "Synthetic.D"
+    ],
+    "command": "",
+    "error": "",
+    "has_statement": true
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": "established",
+     "reason": "An exact statement in the present project text.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "proved": {
+     "value": "not_applicable",
+     "closed": "not_applicable",
+     "reason": "MathHarness status: definition.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "certified": {
+     "value": "established",
+     "closed": "established",
+     "reason": "MathHarness reports a passing Lean check for the present text.",
+     "scope": null,
+     "path": [
+      "certified_by:claim:D>check:checks/D/2026-01-01T00:00:00Z-lean.md"
+     ],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "aligned": {
+     "value": "unknown",
+     "closed": "unknown",
+     "reason": "MathHarness keeps no record that the Lean definition was compared with the words.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "No computation is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "certified": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "published"
+     ]
+    }
+   }
+  },
+  {
+   "id": "claim:L",
+   "type": "claim",
+   "kind": "lemma",
+   "title": "Synthetic L",
+   "version": null,
+   "attrs": {
+    "status": "verified",
+    "status_text": "verified",
+    "solid": true,
+    "how": "Lean",
+    "is_goal": false,
+    "on_route": null,
+    "bounds": "",
+    "notes": [],
+    "missing_uses": [],
+    "lean": [
+     "Synthetic.L"
+    ],
+    "command": "",
+    "error": "",
+    "has_statement": true
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": "established",
+     "reason": "An exact statement in the present project text.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "proved": {
+     "value": "established",
+     "closed": "established",
+     "reason": "MathHarness status: verified.",
+     "scope": null,
+     "path": [
+      "examined_by:claim:L>check:checks/L/2026-01-01T00:00:00Z-review.md"
+     ],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "certified": {
+     "value": "established",
+     "closed": "established",
+     "reason": "MathHarness reports a passing Lean check for the present text.",
+     "scope": null,
+     "path": [
+      "certified_by:claim:L>check:checks/L/2026-01-01T00:00:00Z-lean.md"
+     ],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "aligned": {
+     "value": "established",
+     "closed": "unknown",
+     "reason": "The reviewer compared the Lean statement with the words.",
+     "scope": null,
+     "path": [
+      "examined_by:claim:L>check:checks/L/2026-01-01T00:00:00Z-review.md"
+     ],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "No computation is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:L",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:L",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:L",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:L",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:L",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": true,
+     "missing": []
+    },
+    "certified": {
+     "holds": true,
+     "missing": []
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "published"
+     ]
+    }
+   }
+  },
+  {
+   "id": "claim:M",
+   "type": "claim",
+   "kind": "lemma",
+   "title": "Synthetic M",
+   "version": null,
+   "attrs": {
+    "status": "claimed",
+    "status_text": "claimed",
+    "solid": false,
+    "how": "",
+    "is_goal": false,
+    "on_route": null,
+    "bounds": "",
+    "notes": [],
+    "missing_uses": [],
+    "lean": [],
+    "command": "",
+    "error": "",
+    "has_statement": true
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": "established",
+     "reason": "An exact statement in the present project text.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "proved": {
+     "value": "stale",
+     "closed": "stale",
+     "reason": "The text changed since its last review.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "proved",
+       "value": "stale",
+       "reason": "The text changed since its last review."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "certified": {
+     "value": "missing",
+     "closed": "missing",
+     "reason": "No Lean declaration is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "certified",
+       "value": "missing",
+       "reason": "No Lean declaration is named."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "aligned": {
+     "value": "not_applicable",
+     "closed": "unknown",
+     "reason": "There is no Lean declaration.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "No computation is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "certified": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "certified"
+     ]
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "published"
+     ]
+    }
+   }
+  },
+  {
+   "id": "claim:T",
+   "type": "claim",
+   "kind": "theorem",
+   "title": "Synthetic T",
+   "version": null,
+   "attrs": {
+    "status": "reviewed",
+    "status_text": "reviewed",
+    "solid": false,
+    "how": "",
+    "is_goal": true,
+    "on_route": null,
+    "bounds": "",
+    "notes": [],
+    "missing_uses": [],
+    "lean": [],
+    "command": "",
+    "error": "",
+    "has_statement": true
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": "established",
+     "reason": "An exact statement in the present project text.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "proved": {
+     "value": "established",
+     "closed": "stale",
+     "reason": "MathHarness status: reviewed.",
+     "scope": null,
+     "path": [
+      "examined_by:claim:T>check:checks/T/2026-01-01T00:00:00Z-review.md"
+     ],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "proved",
+       "value": "stale",
+       "reason": "The text changed since its last review."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "certified": {
+     "value": "missing",
+     "closed": "missing",
+     "reason": "No Lean declaration is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "certified",
+       "value": "missing",
+       "reason": "No Lean declaration is named."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "aligned": {
+     "value": "not_applicable",
+     "closed": "unknown",
+     "reason": "There is no Lean declaration.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "No computation is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "certified": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "certified"
+     ]
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "published"
+     ]
+    }
+   }
+  },
+  {
+   "id": "claim:X",
+   "type": "claim",
+   "kind": "conjecture",
+   "title": "Synthetic X",
+   "version": null,
+   "attrs": {
+    "status": "open",
+    "status_text": "open",
+    "solid": false,
+    "how": "",
+    "is_goal": false,
+    "on_route": null,
+    "bounds": "",
+    "notes": [],
+    "missing_uses": [],
+    "lean": [],
+    "command": "",
+    "error": "",
+    "has_statement": true
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": "established",
+     "reason": "An exact statement in the present project text.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "proved": {
+     "value": "missing",
+     "closed": "missing",
+     "reason": "MathHarness status: open.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "proved",
+       "value": "missing",
+       "reason": "MathHarness status: open."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "certified": {
+     "value": "missing",
+     "closed": "missing",
+     "reason": "No Lean declaration is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "certified",
+       "value": "missing",
+       "reason": "No Lean declaration is named."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "aligned": {
+     "value": "not_applicable",
+     "closed": "unknown",
+     "reason": "There is no Lean declaration.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "No computation is named.",
+     "scope": null,
+     "path": [],
+     "frontier": [],
+     "established": null,
+     "applicable": null
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "This project has no records yet.",
+     "scope": null,
+     "path": [],
+     "frontier": [
+      {
+       "node": "claim:X",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": null,
+     "applicable": null
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "certified": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "certified"
+     ]
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "published"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lean:Synthetic.D",
+   "type": "artifact",
+   "kind": "lean_declaration",
+   "title": "Synthetic.D",
+   "version": null,
+   "attrs": {},
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "lean:Synthetic.L",
+   "type": "artifact",
+   "kind": "lean_declaration",
+   "title": "Synthetic.L",
+   "version": null,
+   "attrs": {},
+   "facets": {},
+   "levels": {}
+  },
+  {
+   "id": "problem:demo",
+   "type": "problem",
+   "kind": "project",
+   "title": "Synthetic problem",
+   "version": null,
+   "attrs": {
+    "name": "synthetic",
+    "frozen": true,
+    "goal_reached": false,
+    "progress": null
+   },
+   "facets": {
+    "stated": {
+     "value": "established",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [],
+     "established": 4,
+     "applicable": 4
+    },
+    "proved": {
+     "value": "stale",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:M",
+       "facet": "proved",
+       "value": "stale",
+       "reason": "The text changed since its last review."
+      }
+     ],
+     "established": 2,
+     "applicable": 3
+    },
+    "certified": {
+     "value": "missing",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "certified",
+       "value": "missing",
+       "reason": "No Lean declaration is named."
+      }
+     ],
+     "established": 2,
+     "applicable": 4
+    },
+    "aligned": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:D",
+       "facet": "aligned",
+       "value": "unknown",
+       "reason": "MathHarness keeps no record that the Lean definition was compared with the words."
+      }
+     ],
+     "established": 1,
+     "applicable": 2
+    },
+    "computed": {
+     "value": "not_applicable",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [],
+     "established": 0,
+     "applicable": 0
+    },
+    "attested": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "attested",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": 0,
+     "applicable": 4
+    },
+    "novelty": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "novelty",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": 0,
+     "applicable": 4
+    },
+    "reviewed": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "reviewed",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": 0,
+     "applicable": 4
+    },
+    "disseminated": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "disseminated",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": 0,
+     "applicable": 4
+    },
+    "published": {
+     "value": "unknown",
+     "closed": null,
+     "reason": "The weakest value over 1 goal statement(s).",
+     "scope": null,
+     "path": [
+      "states:problem:demo>claim:T"
+     ],
+     "frontier": [
+      {
+       "node": "claim:T",
+       "facet": "published",
+       "value": "unknown",
+       "reason": "This project has no records yet."
+      }
+     ],
+     "established": 0,
+     "applicable": 4
+    }
+   },
+   "levels": {
+    "solved": {
+     "holds": false,
+     "missing": [
+      "proved"
+     ]
+    },
+    "certified": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "certified"
+     ]
+    },
+    "reviewed": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "reviewed"
+     ]
+    },
+    "published": {
+     "holds": false,
+     "missing": [
+      "proved",
+      "published"
+     ]
+    }
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "certified_by:claim:D>check:checks/D/2026-01-01T00:00:00Z-lean.md",
+   "type": "certified_by",
+   "family": "evidence",
+   "authority": "harness",
+   "source": "claim:D",
+   "target": "check:checks/D/2026-01-01T00:00:00Z-lean.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "certified_by:claim:L>check:checks/L/2026-01-01T00:00:00Z-lean.md",
+   "type": "certified_by",
+   "family": "evidence",
+   "authority": "harness",
+   "source": "claim:L",
+   "target": "check:checks/L/2026-01-01T00:00:00Z-lean.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "depends_on:claim:L>claim:D",
+   "type": "depends_on",
+   "family": "proof",
+   "authority": "harness",
+   "source": "claim:L",
+   "target": "claim:D",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "depends_on:claim:M>claim:D",
+   "type": "depends_on",
+   "family": "proof",
+   "authority": "harness",
+   "source": "claim:M",
+   "target": "claim:D",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "depends_on:claim:T>claim:L",
+   "type": "depends_on",
+   "family": "proof",
+   "authority": "harness",
+   "source": "claim:T",
+   "target": "claim:L",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "depends_on:claim:T>claim:M",
+   "type": "depends_on",
+   "family": "proof",
+   "authority": "harness",
+   "source": "claim:T",
+   "target": "claim:M",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "depends_on:claim:X>claim:D",
+   "type": "depends_on",
+   "family": "proof",
+   "authority": "harness",
+   "source": "claim:X",
+   "target": "claim:D",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "examined_by:claim:L>check:checks/L/2026-01-01T00:00:00Z-review.md",
+   "type": "examined_by",
+   "family": "evidence",
+   "authority": "harness",
+   "source": "claim:L",
+   "target": "check:checks/L/2026-01-01T00:00:00Z-review.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "examined_by:claim:M>check:checks/x/2026-01-01T00:00:00Z-review.md",
+   "type": "examined_by",
+   "family": "evidence",
+   "authority": "harness",
+   "source": "claim:M",
+   "target": "check:checks/x/2026-01-01T00:00:00Z-review.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "examined_by:claim:T>check:checks/T/2026-01-01T00:00:00Z-review.md",
+   "type": "examined_by",
+   "family": "evidence",
+   "authority": "harness",
+   "source": "claim:T",
+   "target": "check:checks/T/2026-01-01T00:00:00Z-review.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "formalized_by:claim:D>lean:Synthetic.D",
+   "type": "formalized_by",
+   "family": "realization",
+   "authority": "harness",
+   "source": "claim:D",
+   "target": "lean:Synthetic.D",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "formalized_by:claim:L>lean:Synthetic.L",
+   "type": "formalized_by",
+   "family": "realization",
+   "authority": "harness",
+   "source": "claim:L",
+   "target": "lean:Synthetic.L",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "proved_by:claim:L>artifact:blueprint/L.md",
+   "type": "proved_by",
+   "family": "realization",
+   "authority": "harness",
+   "source": "claim:L",
+   "target": "artifact:blueprint/L.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "proved_by:claim:M>artifact:blueprint/M.md",
+   "type": "proved_by",
+   "family": "realization",
+   "authority": "harness",
+   "source": "claim:M",
+   "target": "artifact:blueprint/M.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "proved_by:claim:T>artifact:blueprint/T.md",
+   "type": "proved_by",
+   "family": "realization",
+   "authority": "harness",
+   "source": "claim:T",
+   "target": "artifact:blueprint/T.md",
+   "counts": true,
+   "attrs": {}
+  },
+  {
+   "id": "states:problem:demo>claim:T",
+   "type": "states",
+   "family": "structure",
+   "authority": "harness",
+   "source": "problem:demo",
+   "target": "claim:T",
+   "counts": true,
+   "attrs": {}
+  }
+ ],
+ "errors": []
+}

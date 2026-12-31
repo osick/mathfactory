@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "context": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement",
+        "context"
+      ],
+      "title": "Subject",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One assessment of statements, after the mathematics: attested by the\nauthors, assessed for novelty, reviewed by a person, deposited or decided.",
+  "properties": {
+    "schema_version": {
+      "const": "mf/shared/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "assessment",
+      "title": "Kind",
+      "type": "string"
+    },
+    "dimension": {
+      "enum": [
+        "author_attestation",
+        "novelty",
+        "expert_review",
+        "dissemination",
+        "journal"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "pending",
+        "disputed",
+        "withdrawn",
+        "failed",
+        "reported",
+        "unassessed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "subjects": {
+      "items": {
+        "$ref": "#/$defs/Subject"
+      },
+      "minItems": 1,
+      "title": "Subjects",
+      "type": "array"
+    },
+    "commit": {
+      "pattern": "^[a-f0-9]{40}$",
+      "title": "Commit",
+      "type": "string"
+    },
+    "scope": {
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source"
+    },
+    "by": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._@+-]{0,63}$",
+      "title": "By",
+      "type": "string"
+    },
+    "role": {
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+    },
+    "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+    },
+    "conflict": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conflict"
+    },
+    "independent": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Independent"
+    },
+    "reviewer": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer"
+    },
+    "consent": {
+      "anyOf": [
+        {
+          "enum": [
+            "group",
+            "public"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Consent"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "dimension",
+    "outcome",
+    "subjects",
+    "commit",
+    "scope",
+    "by",
+    "role",
+    "at"
+  ],
+  "title": "Assessment",
+  "type": "object"
+}

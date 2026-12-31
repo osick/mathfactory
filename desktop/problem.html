@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- What the window shows when Math Factory cannot start: what happened,
+     what `mathfactory doctor` says, and a way to try again. No data, no
+     network; the text arrives in the address and is shown as text. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Math Factory</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      body {
+        max-width: 46em;
+        margin: 8vh auto;
+        padding: 0 24px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 8px;
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          13px/1.45 ui-monospace,
+          monospace;
+        padding: 12px 14px;
+        border: 1px solid #8884;
+        border-radius: 6px;
+        overflow: auto;
+        max-height: 50vh;
+      }
+      button {
+        font: inherit;
+        padding: 6px 16px;
+        margin-right: 8px;
+      }
+      .dim {
+        opacity: 0.75;
+      }
+    </style>
+    <script defer src="problem.js"></script>
+  </head>
+  <body>
+    <h1 id="title">Math Factory did not start</h1>
+    <p id="detail"></p>
+    <section id="report" hidden>
+      <p class="dim">What <code>mathfactory doctor</code> says:</p>
+      <pre id="doctor"></pre>
+    </section>
+    <p class="dim">
+      Install what is missing, then try again. The install guide in the
+      documentation names each piece.
+    </p>
+    <button id="retry">Try again</button>
+  </body>
+</html>

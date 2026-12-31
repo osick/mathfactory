@@ -1,0 +1,123 @@
+name: Window packages
+# The Math Factory window as installable packages, unsigned (ADR 0015,
+# amendment). Linux on every change to the window; macOS only on
+# request, for a version tag, or on a pull request with the label `macos`,
+# because its runners cost more. Setting that label starts the macOS job once.
+# A later change does not start it again: take the label off and set it anew.
+on:
+  workflow_dispatch:
+  # A version tag builds them through release.yml.
+  workflow_call:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - 'desktop/**'
+      - 'pi-math/package-lock.json'
+      - 'uv.lock'
+      - '.github/workflows/window.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  # A label does not stop the run of a change, and the other way round. Each
+  # label has a group of its own, so that setting a second one cancels nothing.
+  group: window-${{ github.workflow }}-${{ github.ref }}-${{ github.event.action == 'labeled' && github.event.label.name || 'change' }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            desktop/package-lock.json
+            pi-math/package-lock.json
+      - run: npm ci --prefix desktop
+      # pi, which the package brings along (ADR 0025).
+      - run: npm ci --ignore-scripts --prefix pi-math
+      # Python and the two commands, which it brings along too (ADR 0027).
+      - run: python3 -m pip install --break-system-packages 'uv>=0.9,<1'
+      - run: npm run --prefix desktop dist:linux
+      - run: npm run --prefix desktop test:packed
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: The AppImage, started with an empty home folder
+        run: desktop/test/started.sh desktop/dist/MathFactory-*-x86_64.AppImage --appimage-extract-and-run --no-sandbox
+      - name: Both packages, installed and started by a new user
+        run: desktop/test/installed.sh
+      - name: Checksums
+        run: cd desktop/dist && sha256sum *.AppImage *.deb | tee SHA256SUMS-linux.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: window-linux
+          path: |
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/SHA256SUMS-linux.txt
+          if-no-files-found: error
+
+  macos:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action == 'labeled' && github.event.label.name == 'macos')
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      # Unsigned until signing is decided (ADR 0015, step 3).
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            desktop/package-lock.json
+            pi-math/package-lock.json
+      - run: npm ci --prefix desktop
+      # pi, which the package brings along (ADR 0025).
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - run: python3 -m pip install --break-system-packages 'uv>=0.9,<1'
+      - run: npm run --prefix desktop dist:mac -- --arm64 --x64
+      - run: npm run --prefix desktop test:packed
+      - name: The application of this runner's processor
+        run: |
+          app="$PWD/desktop/dist/mac-arm64/Math Factory.app"
+          [ "$(uname -m)" = arm64 ] || app="$PWD/desktop/dist/mac/Math Factory.app"
+          test -d "$app"
+          echo "APP=$app" >> "$GITHUB_ENV"
+      - name: The package's own doctor
+        run: |
+          MF_WINDOW_PI="$APP/Contents/Resources/pi/bin/pi" MF_WINDOW_NODE="$APP/Contents/MacOS/Math Factory" \
+            "$APP/Contents/Resources/runtime/bin/mathfactory" doctor
+      - name: The window, started with an empty home folder
+        run: desktop/test/started.sh "$APP/Contents/MacOS/Math Factory"
+      - name: Checksums
+        run: cd desktop/dist && shasum -a 256 *.dmg | tee SHA256SUMS-macos.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: window-macos
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/SHA256SUMS-macos.txt
+          if-no-files-found: error
+      # Last, so that a failure here does not hide what the steps above show.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: The unit suite on a Mac
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest -q

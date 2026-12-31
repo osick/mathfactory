@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Math Factory: a workbench for mathematical research</title>
+    <meta
+      name="description"
+      content="See where a mathematical problem stands, from the question to the publication, and on what each result rests. Free software that runs on your own computer."
+    >
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="index.html"
+        ><img src="mark.svg" alt="" width="28" height="28">Math Factory</a
+      >
+      <nav aria-label="Site">
+        <a href="install.html">Install</a>
+        <a href="pages.html">Guide</a>
+        <a href="https://github.com/osick/mathfactory">GitHub</a>
+      </nav>
+    </header>
+    <main id="content" class="wide">
+      <section class="hero">
+        <h1>Know what is proved, and what it rests on.</h1>
+        <p class="lede">
+          Math Factory is a workbench for mathematical research. It shows where
+          your problem stands, from the question to the publication, and what
+          you can do next. It runs on your own computer.
+        </p>
+        <p class="doors">
+          <a href="install.html">Install</a>
+          <a href="first-project.html">Your first project</a>
+        </p>
+        <figure class="shot">
+          <video
+            controls
+            muted
+            playsinline
+            preload="none"
+            poster="images/workbench.png"
+            width="1280"
+            height="800"
+            aria-label="A walk of half a minute through the Workbench, the Graph, the Files and the History"
+          >
+            <source src="tour.webm" type="video/webm">
+          </video>
+          <figcaption>
+            The Erdős–Straus conjecture, half a minute, without sound. The
+            conjecture is open; the project holds what was proved on the way.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="part">
+        <h2>One way from the problem to the publication</h2>
+        <p>
+          A project opens on seven stages. Each says what is there, what is
+          missing, and at most one thing to do next.
+        </p>
+        <ol class="route">
+          <li><b>Problem</b>the question, and what counts as an answer</li>
+          <li><b>Goal</b>the statement to reach, and the plan</li>
+          <li><b>Experiment</b>computations and open questions</li>
+          <li><b>Results</b>what is proved, and on what it rests</li>
+          <li><b>Certificates</b>what Lean has checked</li>
+          <li><b>Reviews</b>what other people found</li>
+          <li><b>Publication</b>where it was made public</li>
+        </ol>
+      </section>
+
+      <section class="part">
+        <h2>What you work with</h2>
+        <div class="pair">
+          <div>
+            <a href="graph.html"
+              ><img
+                src="images/graph.png"
+                alt="The Graph of the example: statements as cards, connected to what they use"
+                width="1280"
+                height="800"
+                loading="lazy"
+            ></a>
+            <h3>The Graph</h3>
+            <p>
+              How the statements rest on each other, and which ones still keep
+              the goal open.
+            </p>
+          </div>
+          <div>
+            <a href="files-and-history.html"
+              ><img
+                src="images/files.png"
+                alt="The Files area: a lemma with its proof and its status beside it"
+                width="1280"
+                height="800"
+                loading="lazy"
+            ></a>
+            <h3>Files and History</h3>
+            <p>
+              The project stays a folder of plain text in Git. Read every file,
+              every check, and what happened when.
+            </p>
+          </div>
+        </div>
+        <p>
+          With a model you choose you can also
+          <a href="partner.html">talk about the project</a>, or let it write
+          statements, proofs and computations in a copy of the project, which
+          you keep or discard. What a model writes is a draft and never counts
+          as evidence.
+        </p>
+      </section>
+
+      <section class="part">
+        <h2>What it does not do</h2>
+        <ul class="plain">
+          <li>It does not prove anything. You, your agents and Lean do.</li>
+          <li>
+            It does not decide what is true.
+            <a href="https://github.com/osick/mathharness">MathHarness</a>
+            computes how far each statement is checked, from the checks on
+            record, and a check counts only for the text it has read.
+          </li>
+          <li>It does not rank or score, and no model estimates anything.</li>
+          <li>
+            It does not change your project unless you press Run on an action
+            that has shown you what it does. Committing stays yours.
+          </li>
+          <li>
+            It has no account and sends nothing by itself.
+            <a href="privacy.html">What leaves the computer, and when</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="part">
+        <h2>Try it</h2>
+        <p>
+          Download the package for your system from the
+          <a href="https://github.com/osick/mathfactory/releases"
+            >release page</a
+          >
+          and open it. It contains everything but Git, for Linux and macOS.
+        </p>
+        <p>
+          Math Factory is an early version, for one researcher or a small
+          group. <a href="install.html">The installation in detail</a>.
+        </p>
+      </section>
+    </main>
+    <footer>Math Factory is free software under the Apache License 2.0.</footer>
+  </body>
+</html>

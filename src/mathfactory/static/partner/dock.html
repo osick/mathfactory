@@ -1,0 +1,71 @@
+<section id="chat" aria-label="Partner">
+  <div
+    id="divider"
+    role="separator"
+    aria-label="Partner width"
+    aria-orientation="vertical"
+    tabindex="0"
+  ></div>
+  <div class="bar">
+    <h2 id="chat-title">Partner</h2>
+    <span class="push"></span>
+    <button id="new">New</button>
+    <button id="threads">Earlier</button>
+    <button
+      id="close"
+      data-icon="close"
+      aria-label="Close the Partner"
+    ></button>
+  </div>
+  <div id="messages" role="log" aria-live="polite"></div>
+  <div id="compose">
+    <div id="notice" role="status"></div>
+    <div id="mode" role="group" aria-label="What the Partner does" hidden>
+      <button id="mode-ask" aria-pressed="true">Ask</button>
+      <button id="mode-work" aria-pressed="false">Let it work</button>
+    </div>
+    <section
+      id="work-first"
+      aria-label="Before the Partner works"
+      hidden
+    ></section>
+    <div id="suggestions"></div>
+    <section id="prompt-review" aria-label="What is sent" hidden>
+      <strong>What is sent</strong>
+      <label
+        ><input id="project-context" type="checkbox" checked /> Passages of the
+        project that belong to it</label
+      >
+      <label
+        ><input id="personal-context" type="checkbox" /> My own notes and kept
+        answers on this statement</label
+      >
+      <details id="exact">
+        <summary>The exact text</summary>
+        <div id="exact-body"></div>
+      </details>
+    </section>
+    <div class="box">
+      <input id="role" type="hidden" value="Research Partner" />
+      <div id="context"></div>
+      <div class="row">
+        <textarea
+          id="question"
+          rows="2"
+          maxlength="1500"
+          placeholder="Ask about this statement"
+          aria-label="Your question"
+        ></textarea>
+        <button class="primary" id="send">Send</button>
+      </div>
+    </div>
+    <p id="delivery">
+      <span id="delivery-text"></span>
+      <button id="parts" class="textlink" aria-expanded="false">
+        See or change
+      </button>
+      <button id="work-off" class="textlink" hidden>Switch off</button>
+    </p>
+  </div>
+</section>
+<button id="pick" hidden>Ask about this</button>

@@ -1,0 +1,100 @@
+{
+  "name": "mathfactory-desktop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "The Math Factory window: a thin shell around `mathfactory open` (ADR 0015, step 2).",
+  "main": "main.js",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "bring-pi": "node bring-pi.js",
+    "test": "node --test test/*.test.js",
+    "dist:linux": "node bring-pi.js && node bring-python.js x64 && electron-builder --linux AppImage deb --x64 --publish never",
+    "dist:mac": "node bring-pi.js && node bring-python.js arm64 x64 && electron-builder --mac dmg --publish never",
+    "test:packed": "node test/packed.js",
+    "bring-python": "node bring-python.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.mathfactory.desktop",
+    "productName": "Math Factory",
+    "artifactName": "MathFactory-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "runtime.js",
+      "sandbox.js",
+      "ubuntu-sandbox.sh",
+      "problem.html",
+      "problem.js",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "pi",
+        "to": "pi"
+      },
+      {
+        "from": "pi/node_modules",
+        "to": "pi/node_modules"
+      },
+      {
+        "from": "runtime/${arch}",
+        "to": "runtime"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Science",
+      "icon": "build/icon.png",
+      "executableName": "mathfactory-window",
+      "syncDesktopName": true,
+      "synopsis": "A workbench for mathematical research"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "publish": null,
+    "deb": {
+      "packageName": "mathfactory",
+      "depends": [
+        "git",
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "recommends": [
+        "bubblewrap",
+        "socat",
+        "ripgrep",
+        "python3"
+      ]
+    }
+  },
+  "desktopName": "mathfactory.desktop",
+  "homepage": "https://github.com/osick/mathfactory",
+  "author": {
+    "name": "osick",
+    "email": "31997197+osick@users.noreply.github.com"
+  }
+}

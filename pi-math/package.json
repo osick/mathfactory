@@ -1,0 +1,25 @@
+{
+  "name": "pi-math",
+  "version": "0.2.0",
+  "private": true,
+  "description": "MathHarness in the pi agent: its rules and its method, for any model.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./extensions/math.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sandbox-runtime": "0.0.84"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

@@ -1,0 +1,341 @@
+/* The colours of the program, light and dark. No fonts are loaded. */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --shade: #f2f2f2;
+  --ink: #171717;
+  --dim: #494949;
+  --line: #c8c8c8;
+  --accent: #1d4f91;
+  --good: #2a64b0;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171717;
+    --shade: #242424;
+    --ink: #f2f2f2;
+    --dim: #c6c6c6;
+    --line: #454545;
+    --accent: #93bff7;
+    --good: #a3c8f5;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1.0625rem/1.6 system-ui,
+    sans-serif;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+code {
+  font: 0.9em var(--mono);
+}
+pre {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  background: var(--shade);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.5rem 1rem;
+}
+.top,
+.wide,
+.book,
+footer {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.top nav {
+  display: flex;
+  gap: 1.5rem;
+}
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* The start page. */
+.hero {
+  padding-top: 3.5rem;
+}
+.hero h1 {
+  max-width: 19ch;
+  margin: 0;
+  font: 400 clamp(2.2rem, 5.5vw, 3.9rem) / 1.08 var(--serif);
+  letter-spacing: -0.015em;
+}
+.lede {
+  max-width: 37rem;
+  margin: 1.4rem 0 1.8rem;
+  font-size: 1.2rem;
+  color: var(--dim);
+}
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.doors a {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.doors a:first-child {
+  background: var(--accent);
+  color: var(--paper);
+}
+.shot {
+  margin: 3rem 0 0;
+}
+.shot img,
+.shot video,
+.pair img,
+main p > img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+figcaption {
+  margin-top: 0.7rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+.part {
+  margin-top: 5.5rem;
+}
+.part h2 {
+  max-width: 26ch;
+  margin: 0 0 0.8rem;
+  font: 400 clamp(1.6rem, 3.4vw, 2.3rem) / 1.15 var(--serif);
+}
+.part > p {
+  max-width: 42rem;
+}
+/* The seven stages: the route a problem takes. */
+.route {
+  list-style: none;
+  margin: 2.2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.route li {
+  position: relative;
+  padding: 1.6rem 1rem 0 0;
+  border-top: 2px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--dim);
+}
+.route li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--good);
+  background: var(--good);
+}
+.route li:last-child::before {
+  border-radius: 0;
+}
+.route li:last-child {
+  border-color: transparent;
+}
+.route b {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3rem;
+  margin-top: 2rem;
+}
+.pair h3 {
+  margin: 1rem 0 0.3rem;
+}
+.pair p {
+  margin: 0;
+  color: var(--dim);
+}
+.plain {
+  max-width: 42rem;
+  padding-left: 1.2rem;
+}
+.plain li {
+  margin: 0.5rem 0;
+}
+
+/* The guide. */
+.book {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3.5rem;
+  padding-top: 1.5rem;
+}
+.menu summary {
+  display: none;
+}
+.menu h2 {
+  margin: 1.4rem 0 0.3rem;
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+.menu h2:first-child {
+  margin-top: 0.6rem;
+}
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  display: block;
+  padding: 0.2rem 0.7rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.menu a:hover {
+  color: var(--accent);
+}
+.menu a[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.book main {
+  max-width: 46rem;
+}
+.book h1 {
+  margin: 0 0 1.2rem;
+  font: 400 2.5rem/1.15 var(--serif);
+}
+.book main h2 {
+  margin: 2.8rem 0 0.7rem;
+  font-size: 1.45rem;
+}
+.book main h3 {
+  margin: 1.9rem 0 0.5rem;
+  font-size: 1.12rem;
+}
+.book li {
+  margin: 0.3rem 0;
+}
+.book table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+.book th,
+.book td {
+  padding: 0.5rem 1.2rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.around {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 60rem) {
+  .route {
+    grid-template-columns: 1fr;
+    border-left: 2px solid var(--line);
+    margin-left: 7px;
+  }
+  .route li {
+    border: 0;
+    padding: 0 0 1.2rem 1.5rem;
+  }
+  .route li::before {
+    top: 0.35rem;
+    left: -8px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  /* On a small screen the text comes first. */
+  .menu {
+    order: 1;
+  }
+  .part {
+    margin-top: 4rem;
+  }
+}

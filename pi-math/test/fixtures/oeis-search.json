@@ -1,0 +1,63 @@
+[
+ {
+  "number": 999901,
+  "id": "M0000 N0000",
+  "data": "1,1,2,5,14,42,132,429,1430,4862",
+  "name": "A made-up sequence: a(n) = example(n).",
+  "comment": [
+   "Made-up comment 1 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 2 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 3 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 4 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 5 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 6 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 7 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 8 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 9 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 10 with a <a href=\"/A999902\">link</a>.",
+   "Made-up comment 11 with a <a href=\"/A999902\">link</a>."
+  ],
+  "reference": [
+   "A. Example, A made-up book, Example Press, 1999."
+  ],
+  "link": [
+   "A. Example, <a href=\"/A999901/b999901.txt\">Table of n, a(n) for n = 0..1000</a>"
+  ],
+  "formula": [
+   "a(n) = example(n).",
+   "a(n) = a(n-1) + 1 for n > 0."
+  ],
+  "example": [
+   "a(2) = 2."
+  ],
+  "keyword": "nonn,easy",
+  "offset": "0,3",
+  "author": "_A. Example_",
+  "references": 1,
+  "revision": 2,
+  "time": "2026-12-17T12:15:18-05:00",
+  "created": "1991-04-30T03:00:00-04:00"
+ },
+ {
+  "number": 999902,
+  "id": "M0000 N0000",
+  "data": "0,1,1,2,3,5,8",
+  "name": "Another made-up sequence.",
+  "comment": [],
+  "reference": [],
+  "link": [
+   "A. Example, <a href=\"/A999901/b999901.txt\">Table of n, a(n) for n = 0..1000</a>"
+  ],
+  "formula": [],
+  "example": [
+   "a(2) = 2."
+  ],
+  "keyword": "nonn,easy",
+  "offset": "0,3",
+  "author": "_A. Example_",
+  "references": 1,
+  "revision": 2,
+  "time": "2026-12-17T12:15:18-05:00",
+  "created": "1991-04-30T03:00:00-04:00"
+ }
+]

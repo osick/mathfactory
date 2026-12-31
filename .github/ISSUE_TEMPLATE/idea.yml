@@ -1,0 +1,16 @@
+name: An idea
+description: Something Math Factory should do, or do differently
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What were you working on?
+      description: The step of your research in which you missed it. This helps more than a finished design.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?
+    validations:
+      required: true

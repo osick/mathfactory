@@ -1,0 +1,368 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "node",
+        "why"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "verdict": {
+          "title": "Verdict",
+          "type": "string"
+        },
+        "current": {
+          "title": "Current",
+          "type": "boolean"
+        },
+        "by": {
+          "title": "By",
+          "type": "string"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "verdict",
+        "current",
+        "by",
+        "at",
+        "body"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "Entry": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "reopen_if": {
+          "title": "Reopen If",
+          "type": "string"
+        },
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "body",
+        "why",
+        "reopen_if",
+        "answer",
+        "nodes"
+      ],
+      "title": "Entry",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "status_text": {
+          "title": "Status Text",
+          "type": "string"
+        },
+        "solid": {
+          "title": "Solid",
+          "type": "boolean"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "proof": {
+          "title": "Proof",
+          "type": "string"
+        },
+        "sections": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sections",
+          "type": "object"
+        },
+        "uses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uses",
+          "type": "array"
+        },
+        "used_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used By",
+          "type": "array"
+        },
+        "missing_uses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Uses",
+          "type": "array"
+        },
+        "weak": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Weak",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "lean": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lean",
+          "type": "array"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        },
+        "bounds": {
+          "title": "Bounds",
+          "type": "string"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "is_goal": {
+          "title": "Is Goal",
+          "type": "boolean"
+        },
+        "on_route": {
+          "title": "On Route",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "status",
+        "status_text",
+        "solid",
+        "statement",
+        "proof",
+        "sections",
+        "uses",
+        "used_by",
+        "missing_uses",
+        "weak",
+        "notes",
+        "lean",
+        "source",
+        "error",
+        "bounds",
+        "check",
+        "is_goal",
+        "on_route",
+        "checks"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": true,
+      "properties": {
+        "solid": {
+          "title": "Solid",
+          "type": "integer"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "solid",
+        "total"
+      ],
+      "title": "Progress",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "problem": {
+      "title": "Problem",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "problem_frozen": {
+      "title": "Problem Frozen",
+      "type": "boolean"
+    },
+    "goal_reached": {
+      "title": "Goal Reached",
+      "type": "boolean"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "goals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Goals",
+      "type": "array"
+    },
+    "route": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Route",
+      "type": "array"
+    },
+    "journal": {
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "title": "Journal",
+      "type": "array"
+    },
+    "next": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "title": "Next",
+      "type": "array"
+    },
+    "progress": {
+      "$ref": "#/$defs/Progress"
+    }
+  },
+  "required": [
+    "title",
+    "name",
+    "problem",
+    "version",
+    "generated_at",
+    "problem_frozen",
+    "goal_reached",
+    "nodes",
+    "goals",
+    "route",
+    "journal",
+    "next",
+    "progress"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

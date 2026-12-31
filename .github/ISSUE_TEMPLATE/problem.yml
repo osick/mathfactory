@@ -1,0 +1,36 @@
+name: Something does not work
+description: A wrong result, an error, or a page that left you stuck
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out unpublished mathematics, the private link, and folder names that say too much. Report a security problem privately: "Security" → "Report a vulnerability".
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The steps, and the message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does `mathfactory doctor` say?
+      description: The same report is in Settings → Installation.
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - The window on Linux
+        - The window on macOS
+        - A browser on Linux
+        - A browser on macOS
+        - A browser on Windows with WSL2
+    validations:
+      required: true

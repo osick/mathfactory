@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Math Factory</title>
+    <link rel="stylesheet" href="/static/katex/katex.min.css" />
+    <link rel="stylesheet" href="/static/workspace.css" />
+    <script defer src="/static/katex/katex.min.js"></script>
+    <script defer src="/static/markdown-it/markdown-it.min.js"></script>
+    <script defer src="/static/markdown.js"></script>
+    <script defer src="/static/address.js"></script>
+    <script defer src="/static/workspace.js"></script>
+    <script defer src="/static/history-model.js"></script>
+    <script defer src="/static/workbench-model.js"></script>
+    <script defer src="/static/library.js"></script>
+    <script defer src="/static/process.js"></script>
+    <script defer src="/static/work.js"></script>
+    <script defer src="/static/cytoscape/cytoscape.min.js"></script>
+    <script defer src="/static/graph-layout.js"></script>
+    <script defer src="/static/graph-model.js"></script>
+    <script defer src="/static/cockpit.js"></script>
+    <script defer src="/static/codemirror/codemirror.min.js"></script>
+    <script defer src="/static/files-model.js"></script>
+    <script defer src="/static/files.js"></script>
+    <script defer src="/static/actions-model.js"></script>
+    <script defer src="/static/actions.js"></script>
+    <script defer src="/static/chores.js"></script>
+    <script defer src="/static/workbench.js"></script>
+    <script defer src="/static/setup.js"></script>
+    <script defer src="/static/settings.js"></script>
+    <link rel="stylesheet" href="/static/editor.css" />
+  </head>
+  <body>
+    <button id="skip" class="skip">Skip to content</button>
+    <header>
+      <strong
+        ><svg
+          width="26"
+          height="26"
+          viewBox="0 0 28 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        >
+          <path
+            d="M2.00 23.74 3.50 23.74 4.25 22.44 3.50 21.14 4.25 19.85 5.75 19.85 6.50 21.14 5.75 22.44 6.50 23.74 8.00 23.74 8.75 22.44 10.25 22.44 11.00 23.74 12.50 23.74 13.25 22.44 12.50 21.14 11.00 21.14 10.25 19.85 11.00 18.55 10.25 17.25 8.75 17.25 8.00 18.55 6.50 18.55 5.75 17.25 6.50 15.95 8.00 15.95 8.75 14.65 8.00 13.35 8.75 12.05 10.25 12.05 11.00 13.35 12.50 13.35 13.25 12.05 12.50 10.75 11.00 10.75 10.25 9.45 11.00 8.15 12.50 8.15 13.25 6.86 12.50 5.56 13.25 4.26 14.75 4.26 15.50 5.56 14.75 6.86 15.50 8.15 17.00 8.15 17.75 9.45 17.00 10.75 15.50 10.75 14.75 12.05 15.50 13.35 17.00 13.35 17.75 12.05 19.25 12.05 20.00 13.35 19.25 14.65 20.00 15.95 21.50 15.95 22.25 17.25 21.50 18.55 20.00 18.55 19.25 17.25 17.75 17.25 17.00 18.55 17.75 19.85 17.00 21.14 15.50 21.14 14.75 22.44 15.50 23.74 17.00 23.74 17.75 22.44 19.25 22.44 20.00 23.74 21.50 23.74 22.25 22.44 21.50 21.14 22.25 19.85 23.75 19.85 24.50 21.14 23.75 22.44 24.50 23.74 26.00 23.74"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="2.00" cy="23.74" r="1.62" fill="currentColor" />
+          <rect
+            x="24.38"
+            y="22.12"
+            width="3.25"
+            height="3.25"
+            fill="currentColor"
+          /></svg
+        >Math Factory</strong
+      >
+      <select id="projects" aria-label="Project"></select>
+      <nav id="areas" aria-label="Research">
+        <span class="group">Research</span>
+        <button id="workbench" aria-pressed="true">Workbench</button>
+        <button id="graph">Graph</button>
+        <button id="files">Files</button>
+        <button id="history">History</button>
+        <!-- Pages reached from the Workbench, not from the menu (ADR 0020, W4):
+             the reader, your notes and decisions, what MathHarness suggests. -->
+        <button id="workspace" class="menu-part">Read</button>
+        <button id="work" class="menu-part">Your notes</button>
+        <button id="next" class="menu-part">Next</button>
+        <button id="dashboard">Projects</button>
+        <button id="settings">Settings</button>
+        <button id="help">Help</button>
+      </nav>
+      <span class="spacer"></span><small>Local · Read only</small>
+      <button id="menu" title="Move the menu between the side and the top">
+        Menu at top
+      </button>
+      <select id="theme" aria-label="Appearance">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button
+        id="refresh"
+        aria-label="Refresh snapshot"
+        title="Refresh snapshot"
+      >
+        ↻
+      </button>
+    </header>
+    <div id="library" hidden></div>
+    <nav id="mobile">
+      <button>Statements</button><button>Reader</button
+      ><button>Inspector</button>
+    </nav>
+    <div id="state" role="status">Connecting…</div>
+    <main hidden>
+      <aside>
+        <h2>Statements <span id="count"></span></h2>
+        <input
+          type="search"
+          id="query"
+          placeholder="Search title, ID or status"
+          aria-label="Search statements"
+        />
+        <nav id="filters">
+          <button>All</button><button>Route</button><button>Goals</button>
+        </nav>
+        <div id="list"></div>
+      </aside>
+      <article>
+        <div class="toolbar">
+          <button id="back" aria-label="Previous statement">←</button
+          ><span id="path"></span><span class="spacer"></span
+          ><button id="overview">Show in Graph</button
+          ><button id="expand">Focus</button>
+        </div>
+        <div id="reader"></div>
+      </article>
+      <section>
+        <nav id="tabs">
+          <button>Evidence</button><button>Journal</button
+          ><button>Project</button><button>Related</button>
+        </nav>
+        <div id="panel"></div>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>

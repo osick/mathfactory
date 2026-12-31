@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1-proposed",
+  "illustrative": true,
+  "artifact_id": "demo:claim:example",
+  "kind": "theorem",
+  "campaign_id": "demo",
+  "version": {"content_sha256": null, "source_commit": null},
+  "statement": {"informal": "Example only; not a mathematical result", "formal_declaration": null},
+  "dependencies": [],
+  "discovery_inputs": [],
+  "evidence": [],
+  "assessments": {"proof_review": "unassessed", "formal_validity": "unassessed", "semantic_alignment": "unassessed", "computation": "unassessed", "author_attestation": "unassessed", "novelty": "unassessed", "expert_review": "unassessed", "dissemination": "internal", "journal": "not_submitted"},
+  "visibility": "private",
+  "license": null,
+  "release_approved": false
+}

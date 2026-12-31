@@ -1,0 +1,100 @@
+{
+ "result": {
+  "biographic_references": [],
+  "contributors": {
+   "authors": [
+    {
+     "aliases": [],
+     "checked": "1",
+     "codes": [
+      "muster.carl"
+     ],
+     "name": "Muster, Carl"
+    },
+    {
+     "aliases": [],
+     "checked": "1",
+     "codes": [
+      "beispiel.rene"
+     ],
+     "name": "Beispiel, René"
+    }
+   ],
+   "author_references": [],
+   "editors": []
+  },
+  "database": "Zbl",
+  "datestamp": "2020-01-01T00:00:00Z",
+  "document_type": {
+   "code": "j",
+   "description": "journal article"
+  },
+  "editorial_contributions": [
+   {
+    "language": "English",
+    "reviewer": {
+     "author_code": "pruefer.petra",
+     "reviewer_id": 1,
+     "name": "Petra Prüfer",
+     "sign": "Petra Prüfer (Musterstadt)"
+    },
+    "text": "The authors prove a made-up theorem. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. The reviewer adds a remark. "
+   }
+  ],
+  "id": 7099901,
+  "identifier": "1499.99901",
+  "keywords": [
+   "example"
+  ],
+  "language": {
+   "languages": [
+    "English"
+   ],
+   "addition": [
+    null
+   ]
+  },
+  "license": [],
+  "links": [
+   {
+    "identifier": "10.0000/example.2019.7",
+    "type": "doi",
+    "url": "https://doi.org/10.0000/example.2019.7"
+   }
+  ],
+  "msc": [
+   {
+    "code": "05A15",
+    "scheme": "msc2020",
+    "text": "Exact enumeration problems, generating functions"
+   }
+  ],
+  "references": [],
+  "source": {
+   "book": [],
+   "pages": "1-19",
+   "series": [],
+   "source": "J. Example Math. 7, No. 2, 1--19 (2019)."
+  },
+  "states": [],
+  "title": {
+   "addition": null,
+   "original": null,
+   "subtitle": null,
+   "title": "An example | published"
+  },
+  "year": "2019",
+  "zbmath_url": "https://zbmath.org/7099901"
+ },
+ "status": {
+  "execution": "successful request",
+  "execution_bool": true,
+  "internal_code": "ok",
+  "last_id": null,
+  "nr_total_results": 1,
+  "nr_request_results": 1,
+  "query_execution_time_in_seconds": 0.09,
+  "status_code": 200,
+  "time_stamp": "2026-12-23T08:42:37Z"
+ }
+}

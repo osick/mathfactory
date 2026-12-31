@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Statements, checks, statuses, agents' instructions
+    url: https://github.com/osick/mathharness/issues
+    about: These are decided by MathHarness, which Math Factory shows.

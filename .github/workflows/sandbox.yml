@@ -1,0 +1,47 @@
+name: Sandbox on macOS
+# The sandbox around the Partner's programs (ADR 0026) with Seatbelt, macOS's
+# own means. Linux is tried by ci.yml on every change; this runs only when the
+# pi package changes, because macOS runners cost more.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["pi-math/**", ".github/workflows/sandbox.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sandbox-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: pi-math/package-lock.json
+      - uses: actions/checkout@v4
+        with:
+          repository: osick/mathharness
+          ref: 9222912f6254cd68f6997b9bfea816e113b73c3c
+          path: upstream
+          persist-credentials: false
+      - run: python -m pip install ./upstream
+      - run: npm ci --ignore-scripts --prefix pi-math
+      - name: pi with the package, a scripted model and the sandbox
+        run: |
+          export MF_MH="$(command -v mh)" MF_FENCE=1
+          node --test --test-reporter=spec pi-math/test/fence.test.js | tee sandbox.txt
+          # They must have run, not been skipped.
+          grep -q "^ℹ skipped 0" sandbox.txt
+          grep -q "^ℹ fail 0" sandbox.txt

@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+*.egg-info/
+dist/
+# pi for the window package, made by desktop/bring-pi.js
+/desktop/pi/
+.env
+*.local.toml
+
+/tmp/
+
+# Local assistant state and agent worktrees. The shared settings and the hooks are committed.
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+.coverage
+coverage.xml
+htmlcov/
+# Python and the two commands for the window package, made by desktop/bring-python.js
+/desktop/runtime/

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Math Factory, please cite it as below."
+title: "Math Factory"
+abstract: "A desktop workbench for mathematical research with MathHarness"
+type: software
+authors:
+  - name: osick
+license: Apache-2.0
+repository-code: "https://github.com/osick/mathfactory"
+version: "0.2.0"

@@ -1,0 +1,362 @@
+[
+ {
+  "id": "deepseek/deepseek-v4.1-flash",
+  "object": "model",
+  "created": 0,
+  "owned_by": "DeepSeek",
+  "name": "DeepSeek V4.1 Flash 1214",
+  "display_name": "DeepSeek V4.1 Flash 1214",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "moonshotai/kimi-k3.1-pro",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Moonshot AI",
+  "name": "Kimi K3.1 Pro",
+  "display_name": "Kimi K3.1 Pro",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "mistralai/mistral-5-flash",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Mistral AI",
+  "name": "Mistral 5 Flash",
+  "display_name": "Mistral 5 Flash",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "mistralai/mistral-5-nano",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Mistral AI",
+  "name": "Mistral 5 Nano",
+  "display_name": "Mistral 5 Nano",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "mistralai/mistral-large-4-0",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Mistral AI",
+  "name": "Mistral Large 4",
+  "display_name": "Mistral Large 4",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "meta/muse-spark-open",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Meta",
+  "name": "Muse Spark Open",
+  "display_name": "Muse Spark Open",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "default_reasoning_effort": "xhigh"
+ },
+ {
+  "id": "thinkingmachines/inkling-2-small",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Thinking Machines",
+  "name": "Inkling 2 Small",
+  "display_name": "Inkling 2 Small",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 262144,
+  "context_length": 262144,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "medium",
+    "high",
+    "xhigh"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "z-ai/glm-5.3-flash",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Z.ai",
+  "name": "GLM 5.3 Flash",
+  "display_name": "GLM 5.3 Flash",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "input": [
+   "text",
+   "image"
+  ],
+  "capabilities": {
+   "vision": true,
+   "attachment": true,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "z-ai/glm-5.3",
+  "object": "model",
+  "created": 0,
+  "owned_by": "Z.ai",
+  "name": "GLM 5.3",
+  "display_name": "GLM 5.3",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 1048000,
+  "context_length": 1048000,
+  "input_modalities": [
+   "text"
+  ],
+  "input": [
+   "text"
+  ],
+  "capabilities": {
+   "vision": false,
+   "attachment": false,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "high",
+    "max"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "high",
+   "max"
+  ],
+  "default_reasoning_effort": "high"
+ },
+ {
+  "id": "nvidia/nemotron-3-super-120b-a12b",
+  "object": "model",
+  "created": 0,
+  "owned_by": "NVIDIA",
+  "name": "Nemotron 3",
+  "display_name": "Nemotron 3",
+  "type": "model",
+  "created_at": "1970-01-01T00:00:00Z",
+  "context_window": 262144,
+  "context_length": 262144,
+  "input_modalities": [
+   "text"
+  ],
+  "input": [
+   "text"
+  ],
+  "capabilities": {
+   "vision": false,
+   "attachment": false,
+   "reasoning": true,
+   "effort_tiers": [
+    "low",
+    "medium"
+   ]
+  },
+  "supported_reasoning_efforts": [
+   "low",
+   "medium"
+  ],
+  "default_reasoning_effort": "medium"
+ }
+]

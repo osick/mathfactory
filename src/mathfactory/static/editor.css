@@ -1,0 +1,689 @@
+/* Common controls for the reader, authenticated editor and frozen views. */
+:root {
+  --surface-bar: #f5f5f5;
+  --edge: #898989;
+  --selection: #343434;
+  --list-width: clamp(305px, 28vw, 440px);
+}
+:root.dark {
+  --surface-bar: #2b2b2b;
+  --edge: #767676;
+  --selection: #515151;
+}
+::selection {
+  background: #494949;
+  color: white;
+}
+header,
+footer {
+  background: #171717;
+  color: white;
+  flex: none;
+}
+header {
+  height: 54px;
+  padding: 0 16px;
+  gap: 12px;
+  border-color: #000;
+}
+header strong {
+  margin-right: 0;
+}
+header svg {
+  color: #93bff7;
+}
+header small,
+header select,
+header button {
+  color: #ededed;
+}
+header select {
+  background: #171717;
+  border-color: #595959;
+  font-size: 13px;
+}
+header #areas {
+  background: none;
+  align-self: stretch;
+  border: 0;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+}
+header #areas button {
+  color: #eee;
+  height: 100%;
+  border-radius: 0;
+  padding: 7px 10px;
+}
+header #areas button[aria-pressed="true"] {
+  color: white;
+  background: #393939;
+  box-shadow: inset 0 -3px white;
+}
+header #areas button::after {
+  display: none;
+}
+header button:hover:enabled,
+header #areas button:hover:enabled,
+header #toggle[aria-pressed="true"] {
+  color: white;
+  background: #424242;
+}
+header #toggle {
+  border: 1px solid #888;
+}
+header :focus-visible {
+  outline-color: white;
+}
+footer {
+  padding: 5px 15px;
+  gap: 14px;
+  min-height: 30px;
+}
+#work-count {
+  margin-left: auto;
+}
+footer > span:last-child {
+  white-space: nowrap;
+}
+#reader h1,
+.shelf h1 {
+  font:
+    650 clamp(20px, 1.45vw, 25px)/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.4px;
+}
+.shelf {
+  padding: clamp(18px, 3vw, 39px);
+}
+#panel,
+#inspector,
+#chat,
+#actions,
+.toolbar {
+  background: var(--surface-bar);
+}
+#chat .mine {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px 7px 2px 7px;
+}
+#chat .box {
+  background: var(--paper);
+  border-radius: 5px;
+}
+#chat .author {
+  color: var(--accent);
+}
+#inspector #tabs button {
+  padding-inline: 6px;
+}
+#chat #divider:hover {
+  background: var(--edge);
+}
+#work-editor button,
+#work-editor input,
+#work-editor textarea,
+.work-button,
+.work-primary,
+header button {
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 550;
+}
+#work-editor input,
+#query,
+#work-editor textarea {
+  font-weight: 400;
+  border-color: var(--edge);
+  background: var(--paper);
+  font-size: 14px;
+}
+#work-editor input::placeholder,
+#query::placeholder,
+#work-editor textarea::placeholder {
+  color: var(--dim);
+}
+:is(main, #work-editor) aside {
+  position: relative;
+  background: var(--bg);
+}
+.list-divider {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 1;
+}
+.list-divider:hover,
+.list-divider:focus {
+  background: var(--edge);
+}
+#library[data-area="work"] {
+  overflow: hidden;
+}
+#work-editor {
+  display: grid;
+  grid-template-columns: min(var(--list-width), 38vw) minmax(0, 1fr);
+  height: 100%;
+}
+#work-editor h1,
+main aside h2 {
+  font:
+    650 15px/1.5 system-ui,
+    sans-serif;
+  letter-spacing: -0.2px;
+  margin: 0 0 14px;
+  padding: 0 18px;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-bar);
+}
+#work-editor h1 button {
+  font-weight: 450;
+  color: var(--dim);
+}
+#work-query {
+  margin: 0 14px 10px;
+}
+#work-items,
+#work-body {
+  flex: 1;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+#work-items > p {
+  padding: 12px 16px;
+}
+#work-items h2 {
+  margin: 16px 0 0;
+  padding: 8px 17px;
+  font-size: 12px;
+  color: var(--dim);
+}
+#work-items h2:first-child {
+  margin-top: 0;
+}
+#work-items h2 span {
+  float: right;
+}
+#list {
+  padding: 0;
+}
+#list button.item,
+#work-items button.item {
+  border-radius: 0;
+  padding: 14px 17px;
+  line-height: 1.45;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#list .item:hover,
+#work-items .item:hover {
+  background: var(--tint);
+}
+#work-items .item strong {
+  font-weight: 610;
+}
+#work-items .item small {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 400;
+}
+#work-items .item small b {
+  color: var(--accent);
+  font-weight: 600;
+}
+#list .item[aria-current="true"],
+#work-items .item[aria-current="true"] {
+  background: var(--selection);
+  color: white;
+  box-shadow: inset 4px 0 #aaa;
+}
+#list .item[aria-current="true"] small,
+#work-items .item[aria-current="true"] :is(small, b) {
+  color: white;
+}
+#list .item[aria-current="true"]:focus-visible,
+#work-items .item[aria-current="true"]:focus-visible {
+  outline-color: white;
+}
+#work-body > div {
+  width: min(780px, 90%);
+  margin: clamp(22px, 4vh, 48px) auto;
+  padding-bottom: 24px;
+}
+#work-detail > .toolbar {
+  min-height: 45px;
+  flex: none;
+}
+#work-detail .toolbar > span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#work-body h2 {
+  font-size: clamp(23px, 2.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin: 9px 0 19px;
+}
+#work-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#work-body pre {
+  padding: 14px;
+  background: var(--surface-bar);
+  font-size: 13px;
+}
+.work-meta,
+.work-links,
+#work-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.work-meta {
+  color: var(--dim);
+  font-size: 13px;
+  justify-content: space-between;
+}
+.work-meta strong {
+  color: var(--accent);
+}
+#work-tabs {
+  padding: 0;
+  gap: 22px;
+  margin-bottom: 20px;
+  min-height: 38px;
+}
+#work-tabs button {
+  padding-inline: 0;
+}
+.work-reason {
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.work-note {
+  white-space: pre-wrap;
+}
+#work-body label {
+  display: block;
+  font-weight: 620;
+  margin: 20px 0 8px;
+}
+#work-note {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+  min-height: 65px;
+  border: 1px solid;
+  resize: vertical;
+}
+#work-body small {
+  display: block;
+  margin: 7px 0;
+}
+#work-body .meta {
+  font-size: 13px;
+}
+#work-controls {
+  flex: none;
+  padding: 13px 5%;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  background: var(--surface-bar);
+}
+#work-controls:empty,
+#work-back {
+  display: none;
+}
+.work-open,
+.work-button {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+}
+.work-open {
+  margin-right: auto;
+}
+#work-return {
+  margin: 0 0 16px;
+}
+button.work-primary,
+#chat .primary {
+  color: white;
+  background: #1d4f91;
+  padding: 8px 14px;
+}
+.dark button.work-primary,
+.dark #chat .primary {
+  color: #0b1f38;
+  background: #93bff7;
+}
+button.work-primary:hover:enabled,
+#chat .primary:hover:enabled {
+  color: white;
+  background: #004b3f;
+}
+#related-work .item {
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+#related-work .work-primary {
+  margin-block: 12px;
+}
+@media (min-width: 1001px) {
+  main:not(.focus) {
+    grid-template-columns: min(var(--list-width), 27vw) minmax(0, 1fr) clamp(
+        325px,
+        26vw,
+        440px
+      );
+  }
+  body main.chat-open:not(.focus) {
+    grid-template-columns: min(var(--list-width), 24vw) minmax(0, 1fr) min(
+        var(--width),
+        40vw
+      );
+  }
+  .show-chat #work-editor {
+    grid-template-columns: min(var(--list-width), 24vw) minmax(0, 1fr);
+  }
+  #library-layout.show-chat > #chat {
+    flex-basis: min(var(--width), 40vw);
+  }
+  #library-layout #divider {
+    top: 0;
+  }
+}
+@media (max-width: 1360px) {
+  header small {
+    display: none;
+  }
+  header {
+    gap: 7px;
+  }
+  header #areas button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1170px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 6px 12px 0;
+  }
+  header #areas {
+    order: 6;
+    width: 100%;
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+  header #areas button {
+    height: 35px;
+  }
+}
+@media (max-width: 1000px) {
+  .list-divider {
+    display: none;
+  }
+  #work-editor {
+    grid-template-columns: min(38vw, 320px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 750px) {
+  #work-editor {
+    display: block;
+  }
+  #work-editor aside,
+  #work-detail {
+    height: 100%;
+  }
+  #work-editor.reading aside,
+  #work-editor:not(.reading) #work-detail {
+    display: none;
+  }
+  #work-back {
+    display: block;
+    white-space: nowrap;
+  }
+  #work-controls {
+    padding: 9px;
+    gap: 6px;
+  }
+  #work-body > div {
+    width: 91%;
+  }
+  #work-editor #work-controls button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #work-editor textarea {
+    font-size: 16px;
+  }
+  header #areas button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #tabs {
+    padding-inline: 4px;
+    justify-content: center;
+  }
+  #tabs button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 540px) {
+  header #areas {
+    justify-content: center;
+    gap: 0;
+  }
+  header #areas button {
+    flex: 1 0 24%;
+    padding-inline: 3px;
+  }
+  header {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  header #areas button {
+    height: 31px;
+  }
+  #work-tabs {
+    gap: 16px;
+  }
+  #work-detail > .toolbar {
+    padding-inline: 8px;
+  }
+  footer {
+    display: none;
+  }
+}
+.process-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 15px 9px;
+}
+.process-head {
+  justify-content: space-between;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--line);
+}
+.process {
+  font-size: 13px;
+  margin: 18px 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 22px minmax(100px, 24%) 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  position: relative;
+  padding: 8px 0;
+}
+.stage:not(:last-child)::before {
+  position: absolute;
+  content: "";
+  left: 10px;
+  top: 23px;
+  bottom: -12px;
+  border-left: 1px solid var(--edge);
+}
+.stage-mark {
+  z-index: 1;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  line-height: 20px;
+}
+.stage[data-state="recorded"] .stage-mark {
+  color: var(--accent);
+}
+.stage[data-state="next"] .stage-mark {
+  background: var(--selection);
+  color: white;
+}
+.stage span:nth-child(3) {
+  color: var(--dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.stage button {
+  padding: 0;
+}
+#work-body {
+  container-type: inline-size;
+}
+@container (max-width:600px) {
+  .stage {
+    grid-template-columns: 22px 1fr auto;
+    row-gap: 0;
+  }
+  .stage span:nth-child(3) {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  .stage button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+#provider {
+  font-size: 12px;
+  max-width: 116px;
+  padding: 5px 3px;
+}
+/* The menu. On a wide screen it stands at the side, in groups, so that the
+   reading area keeps its full height. On a narrow screen, or when the reader
+   asks for it, it is the bar at the top. */
+header #areas .group,
+#menu {
+  display: none;
+}
+@media (min-width: 1001px) {
+  #menu {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: #bdbdbd;
+  }
+  :root:not(.topbar) body {
+    padding-left: 176px;
+    box-sizing: border-box;
+  }
+  :root:not(.topbar) header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 176px;
+    height: auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 10px 10px;
+    gap: 8px;
+    border-bottom: 0;
+    border-right: 1px solid #000;
+    overflow-y: auto;
+  }
+  :root:not(.topbar) header strong {
+    margin: 0 0 6px 6px;
+  }
+  :root:not(.topbar) header #projects {
+    max-width: none;
+    width: 100%;
+  }
+  /* The Partner is the conversation beside all work, so its switch stands at
+     the top of the side menu, not below everything else. */
+  :root:not(.topbar) header strong {
+    order: -3;
+  }
+  :root:not(.topbar) header #projects {
+    order: -2;
+  }
+  :root:not(.topbar) header #toggle {
+    order: -1;
+    justify-content: center;
+    border-color: #93bff7;
+    color: #93bff7;
+    padding: 7px 10px;
+  }
+  :root:not(.topbar) header #toggle[aria-pressed="true"] {
+    background: #93bff7;
+    color: #101010;
+  }
+  :root:not(.topbar) header #areas {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: auto;
+    gap: 1px;
+    margin-top: 4px;
+  }
+  :root:not(.topbar) header #areas .group {
+    display: block;
+    margin: 12px 0 3px 10px;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #a8a8a8;
+  }
+  :root:not(.topbar) header #areas button {
+    height: auto;
+    text-align: left;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+  :root:not(.topbar) header #areas button[aria-pressed="true"] {
+    box-shadow: inset 3px 0 white;
+  }
+  :root:not(.topbar) header #areas #dashboard {
+    margin-top: 12px;
+  }
+  :root:not(.topbar) header small {
+    padding: 0 8px;
+  }
+  :root:not(.topbar) header select,
+  :root:not(.topbar) header > button {
+    text-align: left;
+  }
+}
