@@ -89,7 +89,7 @@ The sandbox is part of macOS; there is nothing to install for it.
 
 ## Windows
 
-[Microsoft's page](https://learn.microsoft.com/windows/wsl/install) helps when `wsl --install` goes wrong. Keep your projects in the Linux home folder, not under `/mnt/c`. The window does not run there yet; `mathfactory open` serves Math Factory with the Partner for your browser on Windows, and `mathfactory open --browser` without the Partner.
+[Microsoft's page](https://learn.microsoft.com/windows/wsl/install) helps when `wsl --install` goes wrong. Keep your projects in the Linux home folder, not under `/mnt/c`. `mathfactory open` serves Math Factory with the Partner for your browser on Windows, and `mathfactory open --browser` without the Partner. On a Windows that shows Linux windows, such as Windows 11, `mathfactory-window -- "$PWD"` opens the project of this folder in the window instead. It can be slow there; the browser is the better way.
 
 ## The window
 
@@ -239,7 +239,8 @@ The packages are then in `desktop/dist/`.
 | Ubuntu 22.04 and 24.04, Debian 12, Fedora 41, openSUSE Leap 15.6 | The line, and the commands in the package, in containers without a display; also with the files of release 0.2.0 themselves |
 | openSUSE Leap 15.5 | The AppImage's window, started by its menu entry on a virtual display |
 | macOS 26, Apple processor | The line, twice, and the window's start, on one of GitHub's Macs; there the sandbox held. Nobody has tried it on a Mac of their own yet, and the package for Intel was not started |
-| Ubuntu 24.04 under Windows Server 2025 (WSL2) | The line, and the start for the browser, on one of GitHub's computers as the administrator `root`; there the sandbox held. Not tried: a person's own Windows, and a page opened in its browser |
+| Ubuntu 24.04 under Windows Server 2025 (WSL2) | The line, and the start for the browser, on one of GitHub's computers as the administrator `root`; there the sandbox held |
+| Ubuntu 22.04 under Windows (WSL2) | The line, the page in the browser of Windows, and the window, which was slow, by a person on an older notebook. Not tried there: the sandbox |
 
 If it fails on your system, please [tell us](https://github.com/osick/mathfactory/issues).
 
