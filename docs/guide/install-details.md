@@ -236,7 +236,7 @@ The packages are then in `desktop/dist/`.
 | System | |
 | --- | --- |
 | Ubuntu | The package installed by the line, and the window, by a program on GitHub's computers at every change to the packages or to the line |
-| Ubuntu 22.04 and 24.04, Debian 12, Fedora 41, openSUSE Leap 15.6 | The line, and the commands in the package, in containers without a display |
+| Ubuntu 22.04 and 24.04, Debian 12, Fedora 41, openSUSE Leap 15.6 | The line, and the commands in the package, in containers without a display; also with the files of release 0.2.0 themselves |
 | openSUSE Leap 15.5 | The AppImage's window, started by its menu entry on a virtual display |
 | macOS 26, Apple processor | The line, twice, and the window's start, on one of GitHub's Macs; there the sandbox held. Nobody has tried it on a Mac of their own yet, and the package for Intel was not started |
 | Ubuntu 24.04 under Windows Server 2025 (WSL2) | The line, and the start for the browser, on one of GitHub's computers as the administrator `root`; there the sandbox held. Not tried: a person's own Windows, and a page opened in its browser |

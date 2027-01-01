@@ -2,7 +2,7 @@
 
 Versions follow [PEP 440](https://peps.python.org/pep-0440/): three plain numbers, such as `0.2.0`. Until `1.0`, a new middle number may change commands and file formats, and this page says so.
 
-## 0.2.0 — 31 December 2026
+## 0.2.0 — 1 January 2027
 
 ### New
 
@@ -25,7 +25,7 @@ Versions follow [PEP 440](https://peps.python.org/pep-0440/): three plain number
 - **Install by one file.** The window's package contains Python, Math Factory and MathHarness, so only Git has to be there. Ubuntu and Debian get a `.deb`, which also adds Git and the sandbox programs and starts on Ubuntu 24.04. A first page says what is missing, what is optional, and offers a button for each: the sandbox, a model, `mh` for the terminal. Without the sandbox everything works; the Partner then asks before each program. The packages are about 35 MB larger. [ADR 0027](docs/adr/0027-one-file-installation.md).
 - **Doctor says more.** A Git older than 2.38 is named where *Keep* needs a newer one, in `mathfactory doctor`, in Settings and on the first page. The line for pi names the folder of pi.math, which `pi install` takes for pi in a terminal of your own.
 - **A citation file,** `CITATION.cff`.
-- **Documentation** for people who only have the program, from the installation, with the requirements and the steps for each system, to a first signed proof, and a website made from it (not online yet).
+- **Documentation** for people who only have the program, from the installation, with the requirements and the steps for each system, to a first signed proof, and a website made from it.
 
 ### Fixed
 

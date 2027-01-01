@@ -1,6 +1,6 @@
 # ADR 0028 — A public repository of its own
 
-Status: **accepted** on 25 December 2026: the owner approved the design, which is kept privately. The first half is built (26 December 2026): the command that makes the public tree, the guard on pushes, the citation file and the jobs. The second half runs in the new repository and waits for the owner's word at each step; on 26 December 2026 none of it was done.
+Status: **accepted** on 25 December 2026: the owner approved the design, which is kept privately. The first half is built (26 December 2026): the command that makes the public tree, the guard on pushes, the citation file and the jobs. The second half ran in the new repository on 31 December 2026 and 1 January 2027: its first commit, CI, the trials on a Mac and under WSL2, the tag `v0.2.0` and the draft of its release. Making it public is the owner's own step.
 
 ## Context
 
@@ -46,7 +46,8 @@ The owner's rule, and the roadmap of 17 December 2026, say that a tool is publis
 | | |
 | --- | --- |
 | Tried, 25 and 26 December 2026 | The command on the real tree: what the list names stays, the rest goes; no private address, key, copy or dead link; lint, the unit suite and the build of the wheel pass inside the tree. Each of its refusals on a small trial repository, and ten of its guards broken on purpose. The guard on trial repositories: another first commit, a foreign history merged in, an empty repository, a clone that still names an old address, a separate address for pushes, a repository that does not answer, and nineteen forms of a push it cannot read. |
-| Not tried by 26 December 2026 | A push of the tree. CI and *Release* in the new repository. A tag. The website job, the new steps of the Mac job and the trial under WSL2: written, not run. The guard in a cloud session, where Git goes through a proxy. |
+| Tried, 31 December 2026 and 1 January 2027 | The push of the tree, and CI in the new repository. The install script on one of GitHub's Macs and under WSL2 on its Windows. The signed tag `v0.2.0`; *Release* made the draft. Its files, unchanged: every checksum, the script's install and update in containers of Ubuntu 22.04 and 24.04, Debian 12, Fedora 41 and openSUSE Leap 15.6, the AppImage's window on a virtual display, the wheel with the locked versions. |
+| Not tried by 1 January 2027 | The install line from its real address, which needs a public repository. The website job. The guard in a cloud session, where Git goes through a proxy. |
 
 ## Addition of 29 December 2026: what a general audience does not need stays
 
