@@ -2,9 +2,9 @@
 
 [Development](README.md) · [User pages](../guide/README.md)
 
-**The website is not online.** Putting it online is a maintainer's step. CI builds it and keeps it as an artifact to look at, nothing more.
+**Putting the website online is a maintainer's step.** CI builds it at every change and keeps it as an artifact to look at, nothing more.
 
-The workflow *Website* (`.github/workflows/site.yml`) puts it online with GitHub Pages. It is started by hand only, and each of its jobs does nothing while the repository is private: a site is public on the web whatever its repository is. On 26 December 2026 it had not run yet. Before its first run, GitHub Pages is set to *GitHub Actions* as its source in the repository's settings.
+The workflow *Website* (`.github/workflows/site.yml`) puts it online with GitHub Pages. It is started by hand only, and each of its jobs does nothing while the repository is private: a site is public on the web whatever its repository is. Before its first run, GitHub Pages is set to *GitHub Actions* as its source in the repository's settings.
 
 ## Build it
 
@@ -37,4 +37,3 @@ ffmpeg -i film.webm -c:v libvpx-vp9 -crf 40 -b:v 0 -an docs/site/tour.webm
 - The address of the public repository is written in `docs/guide/` (install, privacy, troubleshooting), `docs/site/index.html`, `README.md`, `.github/ISSUE_TEMPLATE/`, and in Help (`src/mathfactory/static/settings.js`). If the public repository gets another name, change it there.
 - `SECURITY.md` and `CODE_OF_CONDUCT.md` send people to "Report a vulnerability". That button exists only after a maintainer switches on *Private vulnerability reporting* in the repository's settings.
 - The pages tell people to download from the release page: there must be a published release.
-- A deployment job for GitHub Pages is not written.
